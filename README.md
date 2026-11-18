@@ -87,7 +87,6 @@ Para minimizar conflitos de merge, cada integrante deve ser "dono" de um conjunt
 .
 ├── trabalho_final (2).pdf   # enunciado oficial do trabalho
 ├── README.md                 # este arquivo
-├── CLAUDE.md                 # notas de contexto para uso com Claude Code (não entregue, está no .gitignore)
 ├── .gitignore
 ├── src/                       # código-fonte (.h / .c ou .cpp)
 ├── testes/                    # testes das operações
