@@ -1,0 +1,37 @@
+# Notas/contexto do Claude Code - uso local, nao vai para o repositorio
+CLAUDE.md
+
+# Build artifacts (C/C++)
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.lib
+*.dll
+*.so
+*.dSYM/
+build/
+bin/
+obj/
+
+# Arquivos binarios de persistencia gerados em testes manuais
+*.bin
+*.dat
+
+# Resultados de experimentos (gerados por script, nao sao codigo-fonte)
+experimentos/resultados/
+*.csv
+*.log
+
+# IDE / editor
+.vscode/
+.vs/
+*.vcxproj.user
+.idea/
+*.swp
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
