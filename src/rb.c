@@ -139,3 +139,24 @@ void liberaArvore(NoFLA* raiz) {
     free(raiz);
 
 }
+
+static void imprimeNo(NoFLA* no, int nivel) {
+    if (no == NULL) {
+        return;
+    }
+    imprimeNo(no->dir, nivel + 1);
+    for (int i = 0; i < nivel; i++) {
+        printf("        ");
+    }
+    printf("%d[%c]\n", no->chave, no->cor == PRETO ? 'P' : 'V');
+    imprimeNo(no->esq, nivel + 1);
+}
+
+// Imprime a arvore "deitada": raiz a esquerda, filhos da direita em cima.
+void imprimeArvore(NoFLA* raiz) {
+    if (raiz == NULL) {
+        printf("(arvore vazia)\n");
+        return;
+    }
+    imprimeNo(raiz, 0);
+}
