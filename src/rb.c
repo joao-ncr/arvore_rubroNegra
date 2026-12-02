@@ -160,3 +160,139 @@ void imprimeArvore(NoFLA* raiz) {
     }
     imprimeNo(raiz, 0);
 }
+
+
+void rbTransplant(NoFLA** raiz, NoFLA* u, NoFLA* v) {
+    if (u->pai == NULL) {
+        *raiz = v;
+    } else if (u == u->pai->esq) {
+        u->pai->esq = v;
+    } else {
+        u->pai->dir = v;
+    }
+    if (v != NULL) {
+        v->pai = u->pai;
+    }
+}
+
+NoFLA* arvoreMinima(NoFLA* no) {
+    while (no->esq != NULL) {
+        no = no->esq;
+    }
+    return no;
+}
+
+
+//como x pode ser NULL, precisamos passar o pai de x como argumento para a função deleteFixup
+void deleteFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai)) {
+
+    NoFLA*w;
+
+    while (x != *raiz && !ehVermelho(x)) {
+        if (x == xPai->esq) {
+            w = xPai->dir;
+            // Tratando caso 1: w é vermelho
+            if (ehVermelho(w)) {
+                w->cor = PRETO;
+                xPai->cor = VERMELHO;
+                rotacao_esquerda(raiz, xPai);
+                w = xPai->dir;
+            }
+
+            // Tratando caso 2: w é preto e ambos os filhos de w são pretos
+
+            if (!ehVermelho(w->esq) && !ehVermelho(w->dir)) {
+                w->cor = VERMELHO;
+                x = xPai;
+                xPai = x->pai; // Atualiza o pai de x
+            } else {
+
+            // Trantando caso 3: w é preto e o filho direito de w é preto, mas o filho esquerdo de w é vermelho
+                if (!ehVermelho(w->dir)) {
+                    w->esq->cor = PRETO;
+                    w->cor = VERMELHO;
+                    rotacao_direita(raiz, w);
+                    w = xPai->dir;
+                }
+            // Tratando caso 4: w é preto e o filho direito de w é vermelho
+                w->cor = xPai->cor;
+                xPai->cor = PRETO;
+                w-> dir-> cor = PRETO;
+                rotacao_esquerda(raiz, xPai);
+                xPai = NULL;
+            }
+        } else {
+            // Tratando caso 5: é simetrico
+            w = xPai->esq;
+            if (ehVermelho(w)) {
+                w->cor = PRETO;
+                xPai->cor = VERMELHO;
+                rotacao_direita(raiz, xPai);
+                w = xPai->esq;
+            }
+            if (!ehVermelho(w->dir) && !ehVermelho(w->esq)) {
+                w->cor = VERMELHO;
+                x = xPai;
+                xPai = x->pai; // Atualiza o pai de x
+            } else {
+                if (!ehVermelho(w->esq)) {
+                    w->dir->cor = PRETO;
+                    w->cor = VERMELHO;
+                    rotacao_esquerda(raiz, w);
+                    w = xPai->esq;
+                }
+                w->cor = xPai->cor;
+                xPai->cor = PRETO;
+                w->esq->cor = PRETO;
+                rotacao_direita(raiz, xPai);
+                x = *raiz;
+            }
+        }
+    }
+
+    if (x != NULL) {
+        x->cor = PRETO;
+    }
+}
+
+void delete(NoFLA** raiz, NoFLA* z) {
+
+    NoFLA*y = z;
+    Cor yOriginalCor = y->cor;
+    NoFLA*x;
+    NoFLA*xPai; // Variável para armazenar o pai de x
+
+    if (z->esq == NULL) {
+        x = z->dir;
+        xPai = z->pai; // Atualiza o pai de x
+        rbTransplant(raiz, z, z->dir);
+        } else if (z->dir == NULL) {
+            x=z->esq;
+            xPai = z->pai; // Atualiza o pai de x       
+            rbTransplant(raiz, z, z->esq);
+        } else {
+            y = arvoreMinima(z->dir);
+            yOriginalCor = y->cor;
+            x = y->dir;
+            if (y->pai == z) {
+                xPai = y; // Atualiza o pai de x
+            } else {
+                xPai = y->pai; // Atualiza o pai de x
+                rbTransplant(raiz, y, y->dir);
+                y->dir = z->dir;
+                y->dir->pai = y;    
+        }
+
+        rbTransplant(raiz, z, y);
+            y->esq = z->esq;
+            y->esq->pai = y;
+            y->cor = z->cor;
+        }
+        
+        if (yOriginalCor == PRETO) {
+            deleteFixup(raiz, x, xPai);
+        }
+
+        free(z);
+    
+}
