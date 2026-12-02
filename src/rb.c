@@ -223,7 +223,7 @@ void deleteFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai) {
                 xPai = NULL;
             }
         } else {
-            // Tratando caso 5: é simetrico
+            // simetrico: (x é filho direito): mesmos casos 1 a 4 com esq e dir trocados
             w = xPai->esq;
             if (ehVermelho(w)) {
                 w->cor = PRETO;
