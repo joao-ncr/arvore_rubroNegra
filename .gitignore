@@ -1,6 +1,11 @@
 # Notas/contexto do Claude Code - uso local, nao vai para o repositorio
 CLAUDE.md
 
+
+# Arquivo output de teste 
+testes/testando
+
+
 # Build artifacts (C/C++)
 *.o
 *.obj
