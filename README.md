@@ -18,7 +18,7 @@ Implementação de uma árvore rubro-negra completa, em dupla, com menu interati
 - Comparação experimental com uma ABB simples (altura, tempo, nº de rotações).
 - Código em C ou C++ puro, modularizado em `.h`/`.c` (ou `.cpp`), sem bibliotecas externas de estrutura de dados.
 
-O enunciado completo está em `docs/AVN_trabalho.pdf`.
+O enunciado completo é o PDF do trabalho final distribuído no Moodle (não versionado aqui, pois o repositório é público).
 
 ## Dinâmica de trabalho em dupla
 
@@ -32,7 +32,7 @@ main                 (branch protegida/estável — só recebe merge, nunca comm
 
 ### Sugestão de divisão de trabalho
 
-Para minimizar conflitos de merge, cada integrante deve ser "dono" de um conjunto de arquivos/módulos ao longo do desenvolvimento (ex.: uma pessoa fica com inserção/remoção/rotações, a outra com persistência/menu/experimentos). Combinem isso antes de começar a codar — ver `CLAUDE.md` para uma sugestão de estrutura de módulos.
+Para minimizar conflitos de merge, cada integrante deve ser "dono" de um conjunto de arquivos/módulos ao longo do desenvolvimento (ex.: uma pessoa fica com inserção/remoção/rotações, a outra com persistência/menu/experimentos). Combinem isso antes de começar a codar — ver a seção "Estrutura do repositório" abaixo.
 
 ### Passo a passo
 
@@ -85,13 +85,31 @@ Para minimizar conflitos de merge, cada integrante deve ser "dono" de um conjunt
 
 ```
 .
-├── docs/AVN_trabalho.pdf   # enunciado oficial do trabalho
-├── README.md               # este arquivo
+├── README.md
 ├── .gitignore
-├── src/                    # código-fonte (.h / .c)
-├── testes/                 # testes das operações
-└── experimentos/           # comparação com ABB simples e roteiro de demo
+├── src/                          # código-fonte do programa
+│   ├── no.h                      # struct NoFLA e enum Cor (compartilhado)
+│   ├── rb.h / rb.c               # núcleo: rotações, inserção, remoção, impressão
+│   ├── operacoes.h / .c          # busca, em-ordem, mínimo/máximo, altura, contagem, remoção por chave
+│   ├── verifica.h / .c           # verificação das 5 propriedades
+│   ├── persistencia.h / .c       # salvar/carregar em arquivo binário (pré-ordem)
+│   ├── menu.h / .c               # menu interativo padronizado
+│   ├── main.c                    # ponto de entrada do programa
+│   └── abb.h / abb.c             # ABB simples, usada só nos experimentos
+├── testes/
+│   ├── mainTest.c                # teste rápido do núcleo (inserção + impressão)
+│   └── testeOperacoes.c          # testes com assert das operações, verificação e persistência
+├── experimentos/
+│   ├── experimentos.c            # RN vs. ABB: altura, tempo e persistência com 10^4 nós
+│   └── resultados/               # saída gerada (experimentos.csv), fora do Git
+└── docs/
+    ├── resultados_experimentos.md  # tabela e leitura dos resultados
+    └── roteiro_demo.md             # roteiro da demonstração ao vivo e falas da apresentação
 ```
+
+Regra de organização: código em `src/`, testes em `testes/`, programas de
+experimento em `experimentos/` e todo texto de apoio (resultados, roteiro,
+material da apresentação) em `docs/`.
 
 ## Como compilar
 
