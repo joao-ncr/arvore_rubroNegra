@@ -98,7 +98,6 @@ int insert(NoFLA** raiz, int valor) {
     if (z == NULL) {
         return 0; // Falha na alocação de memória
     }
-    z->chave = valor;
 
     z->chave = valor;
     NoFLA* y = NULL;
