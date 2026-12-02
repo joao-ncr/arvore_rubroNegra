@@ -3,15 +3,6 @@
 #include <stdlib.h>
 #include "rb.h"
 
-typedef enum Cor {VERMELHO, PRETO} Cor;
-
-struct NoFLA {
-    int chave;
-    Cor cor;
-    struct NoFLA *esq;
-    struct NoFLA *dir;
-    struct NoFLA *pai;
-};
 
 NoFLA* criaArv() {
     return NULL;
