@@ -100,10 +100,10 @@ Para minimizar conflitos de merge, cada integrante deve ser "dono" de um conjunt
 │   ├── mainTest.c                # teste rápido do núcleo (inserção + impressão)
 │   └── testeOperacoes.c          # testes com assert das operações, verificação e persistência
 ├── experimentos/
-│   ├── experimentos.c            # RN vs. ABB: altura, tempo e persistência com 10^4 nós
+│   ├── experimentos.c            # RN vs. ABB: altura, tempo, rotações, verificação e persistência
 │   └── resultados/               # saída gerada (experimentos.csv), fora do Git
 └── docs/
-    ├── resultados_experimentos.md  # tabela e leitura dos resultados
+    ├── resultados_experimentos.md  # tabelas e leitura dos resultados
     └── roteiro_demo.md             # roteiro da demonstração ao vivo e falas da apresentação
 ```
 
@@ -127,13 +127,37 @@ gcc -Wall -Wextra -std=c11 testes/testeOperacoes.c src/rb.c src/operacoes.c src/
 ./testeOperacoes
 ```
 
-Experimentos comparativos (rubro-negra vs. ABB simples):
+Experimentos comparativos (rubro-negra vs. ABB simples), sempre a partir da raiz
+do repositório, porque o CSV é gravado em `experimentos/resultados/`:
 
 ```bash
 gcc -Wall -Wextra -std=c11 experimentos/experimentos.c src/rb.c src/operacoes.c src/persistencia.c src/verifica.c src/abb.c -o experimentos/experimentos
 ./experimentos/experimentos
 ```
 
-O caso N=10^5 em ordem decrescente para a ABB simples é lento de propósito: a
-ABB sem balanceamento degenera numa lista ligada nesse cenário, então buscas e
-remoções ficam O(n) — é exatamente o resultado que o experimento deve mostrar.
+Leva cerca de um minuto: com N=10^5 em ordem crescente ou decrescente, a ABB sem
+balanceamento degenera numa lista ligada e cada operação fica O(n). É exatamente o
+resultado que o experimento deve mostrar.
+
+As tabelas e a leitura dos resultados estão em `docs/resultados_experimentos.md`.
+
+## Pendências da Frente 1 (núcleo: `rb.h` / `rb.c`)
+
+A Frente 2 (operações, verificação, persistência, menu, ABB e experimentos) está concluída. Falta o seguinte na Frente 1:
+
+1. **Contador de rotações (obrigatório: experimento 3).** Em `rb.h`:
+
+   ```c
+   #define RB_CONTA_ROTACOES
+   void zeraRotacoes(void);
+   long obtemRotacoes(void);
+   ```
+
+   Em `rb.c`: um contador `static long` incrementado em `rotacao_esquerda` e
+   `rotacao_direita`, mais as duas funções. Com isso, o `experimentos.c` passa a
+   medir as rotações por inserção, sem nenhuma outra mudança.
+2. **`testes/mainTest.c`:** o tempo medido para 8 inserções (microssegundos) não
+   tem valor experimental; os tempos oficiais estão nos experimentos.
+3. **Opcional:** renomear `delete` (palavra reservada em C++) para manter os nomes
+   em português (por exemplo, `remover`). Exige trocar a chamada em
+   `src/operacoes.c`.

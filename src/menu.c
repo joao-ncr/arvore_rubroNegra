@@ -34,17 +34,21 @@ static void limpaBuffer(void) {
 }
 
 int leInteiro(int* valor) {
-    if (scanf("%d", valor) != 1) {
-        limpaBuffer();
-        return 0;
+    int lidos = scanf("%d", valor);
+    if (lidos == 1) {
+        return 1;
     }
-    return 1;
+    if (lidos == EOF) {
+        return -1; // Fim da entrada: nao ha mais nada para ler
+    }
+    limpaBuffer();
+    return 0;
 }
 
 static void opcaoInserir(NoFLA** raiz) {
     int chave;
     printf("Chave a inserir: ");
-    if (!leInteiro(&chave)) {
+    if (leInteiro(&chave) != 1) {
         printf("Entrada invalida, tente novamente.\n");
         return;
     }
@@ -62,7 +66,7 @@ static void opcaoInserir(NoFLA** raiz) {
 static void opcaoBuscar(NoFLA* raiz) {
     int chave;
     printf("Chave a buscar: ");
-    if (!leInteiro(&chave)) {
+    if (leInteiro(&chave) != 1) {
         printf("Entrada invalida, tente novamente.\n");
         return;
     }
@@ -76,7 +80,7 @@ static void opcaoBuscar(NoFLA* raiz) {
 static void opcaoRemover(NoFLA** raiz) {
     int chave;
     printf("Chave a remover: ");
-    if (!leInteiro(&chave)) {
+    if (leInteiro(&chave) != 1) {
         printf("Entrada invalida, tente novamente.\n");
         return;
     }
@@ -140,12 +144,15 @@ static void opcaoCarregar(NoFLA** raiz) {
         limpaBuffer();
         return;
     }
-    liberaArvore(*raiz);
-    *raiz = NULL;
-    if (!carregarArvore(raiz, nomeArquivo)) {
-        printf("Nao foi possivel carregar '%s'.\n", nomeArquivo);
+    // Carrega numa arvore nova e so troca a atual se a leitura der certo:
+    // um nome de arquivo errado nao pode apagar a arvore que ja estava na memoria.
+    NoFLA* nova = NULL;
+    if (!carregarArvore(&nova, nomeArquivo)) {
+        printf("Nao foi possivel carregar '%s'. A arvore atual foi mantida.\n", nomeArquivo);
         return;
     }
+    liberaArvore(*raiz);
+    *raiz = nova;
     printf("Arvore carregada de '%s'.\n", nomeArquivo);
     opcaoVerificar(*raiz);
 }
