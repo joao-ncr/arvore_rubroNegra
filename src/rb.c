@@ -61,7 +61,7 @@ void rotacao_direita(NoFLA** raiz, NoFLA* y) {
     y->pai = x;
 }
 
-void insereFixup(NoFLA** raiz, NoFLA* z) {
+void insertFixup(NoFLA** raiz, NoFLA* z) {
    NoFLA*y;
    while (z->pai != NULL && z->pai->cor == VERMELHO) {
        if (z->pai == z->pai->pai->esq) {
@@ -101,4 +101,46 @@ void insereFixup(NoFLA** raiz, NoFLA* z) {
     (*raiz)->cor = PRETO;
 }
 
+int insert(NoFLA** raiz, int valor) {
+    NoFLA* z = (NoFLA*)malloc(sizeof(NoFLA));
 
+    if (z == NULL) {
+        return 0; // Falha na alocação de memória
+    }
+
+    NoFLA* y = NULL;
+    NoFLA* x = *raiz;
+
+    while (x != NULL) {
+        y = x;
+        if (z->chave < x->chave) {
+            x = x->esq;
+        } else {
+            x = x->dir;
+        }
+    }
+    z->pai = y;
+    if (y == NULL) {
+        *raiz = z;
+    } else if (z->chave < y->chave) {
+        y->esq = z;
+    } else {
+        y->dir = z;
+    }
+    z->esq = NULL;
+    z->dir = NULL;
+    z->cor = VERMELHO;
+    insereFixup(raiz, z);
+    return 1; // Sucesso na inserção
+}
+
+void liberaArvore(NoFLA* raiz) {
+    if (raiz == NULL) {
+        return;
+    } 
+
+    liberaArvore(raiz->esq);
+    liberaArvore(raiz->dir);
+    free(raiz);
+
+}
