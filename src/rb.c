@@ -184,7 +184,7 @@ NoFLA* arvoreMinima(NoFLA* no) {
 
 
 //como x pode ser NULL, precisamos passar o pai de x como argumento para a função deleteFixup
-void deleteFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai)) {
+void deleteFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai) {
 
     NoFLA*w;
 
@@ -219,6 +219,7 @@ void deleteFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai)) {
                 xPai->cor = PRETO;
                 w-> dir-> cor = PRETO;
                 rotacao_esquerda(raiz, xPai);
+                x = *raiz;
                 xPai = NULL;
             }
         } else {
