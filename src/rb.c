@@ -100,6 +100,7 @@ int insert(NoFLA** raiz, int valor) {
     }
     z->chave = valor;
 
+    z->chave = valor;
     NoFLA* y = NULL;
     NoFLA* x = *raiz;
 
@@ -140,6 +141,7 @@ void liberaArvore(NoFLA* raiz) {
 
 }
 
+<<<<<<< Updated upstream
 static void imprimeNo(NoFLA* no, int nivel) {
     if (no == NULL) {
         return;
@@ -160,3 +162,26 @@ void imprimeArvore(NoFLA* raiz) {
     }
     imprimeNo(raiz, 0);
 }
+=======
+void imprimeNivel(NoFLA* raiz, int nivel) {
+    if (raiz == NULL) {
+        return;
+    }
+
+    imprimeNivel(raiz->dir, nivel + 1);
+
+    for (int i = 0; i < nivel; i++) {
+        printf("  ");
+    }
+    printf("%d (%s)\n", raiz->chave, raiz->cor == VERMELHO ? "Vermelho" : "Preto");
+    imprimeNivel(raiz->esq, nivel + 1);
+    
+}
+
+void imprimearvore(NoFLA* raiz) {
+    imprimeNivel(raiz, 0);
+   
+}
+
+
+>>>>>>> Stashed changes
