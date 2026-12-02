@@ -57,9 +57,12 @@ pronta (por exemplo, com as chaves do passo 1–2 acima) em um arquivo como
   leitura, passando o nó-pai como parâmetro em cada chamada recursiva de
   carregamento — é mais simples e mais robusto do que gravar e validar
   ponteiros, que não fazem sentido fora da memória do processo que os criou."
-- "Usamos a convenção de altura 0 para árvore vazia e 1 para um único nó, que
-  é a mesma do enunciado e bate com a fórmula teórica de árvore rubro-negra
-  balanceada, O(log n)."
+- "O enunciado não fixa uma convenção de altura; adotamos altura 0 para a
+  árvore vazia e 1 para um único nó (altura = número de nós no caminho mais
+  longo). Com ela, a altura medida fica sempre abaixo do limite teórico
+  2·log₂(n+1) da rubro-negra."
+- "Carregar um arquivo inexistente ou corrompido não apaga a árvore atual: a
+  leitura é feita numa árvore nova, que só substitui a atual se der certo."
 - "A verificação não só diz se a árvore é válida ou não: ela conta qual das
   cinco propriedades (ou qual checagem extra, como a ordem de busca) falhou
   primeiro, o que ajuda a depurar caso a inserção ou remoção quebre alguma
