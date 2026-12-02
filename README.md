@@ -18,7 +18,7 @@ Implementação de uma árvore rubro-negra completa, em dupla, com menu interati
 - Comparação experimental com uma ABB simples (altura, tempo, nº de rotações).
 - Código em C ou C++ puro, modularizado em `.h`/`.c` (ou `.cpp`), sem bibliotecas externas de estrutura de dados.
 
-O enunciado completo está em `trabalho_final (2).pdf` na raiz do repositório.
+O enunciado completo está em `docs/AVN_trabalho.pdf`.
 
 ## Dinâmica de trabalho em dupla
 
@@ -85,16 +85,37 @@ Para minimizar conflitos de merge, cada integrante deve ser "dono" de um conjunt
 
 ```
 .
-├── trabalho_final (2).pdf   # enunciado oficial do trabalho
-├── README.md                 # este arquivo
+├── docs/AVN_trabalho.pdf   # enunciado oficial do trabalho
+├── README.md               # este arquivo
 ├── .gitignore
-├── src/                       # código-fonte (.h / .c ou .cpp)
-├── testes/                    # testes das operações
-└── experimentos/              # scripts e resultados dos experimentos comparativos
+├── src/                    # código-fonte (.h / .c)
+├── testes/                 # testes das operações
+└── experimentos/           # comparação com ABB simples e roteiro de demo
 ```
 
-(As pastas `src/`, `testes/` e `experimentos/` ainda serão criadas conforme o desenvolvimento avança.)
+## Como compilar
 
-## Como compilar (a definir)
+Programa principal (menu interativo):
 
-Preencher aqui o comando de compilação (`gcc`/`g++`, ou `Makefile`) assim que a estrutura de arquivos estiver definida.
+```bash
+gcc -Wall -Wextra -std=c11 src/*.c -o arvore
+./arvore
+```
+
+Testes das operações, verificação e persistência:
+
+```bash
+gcc -Wall -Wextra -std=c11 testes/testeOperacoes.c src/rb.c src/operacoes.c src/verifica.c src/persistencia.c -o testeOperacoes
+./testeOperacoes
+```
+
+Experimentos comparativos (rubro-negra vs. ABB simples):
+
+```bash
+gcc -Wall -Wextra -std=c11 experimentos/experimentos.c src/rb.c src/operacoes.c src/persistencia.c src/verifica.c src/abb.c -o experimentos/experimentos
+./experimentos/experimentos
+```
+
+O caso N=10^5 em ordem decrescente para a ABB simples é lento de propósito: a
+ABB sem balanceamento degenera numa lista ligada nesse cenário, então buscas e
+remoções ficam O(n) — é exatamente o resultado que o experimento deve mostrar.
