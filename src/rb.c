@@ -25,7 +25,7 @@ int ehVermelho(NoFLA* no) {
 }
 
 void rotacao_esquerda(NoFLA** raiz, NoFLA* x) {
-    
+
     NoFLA* y = x->dir;
     x->dir = y->esq;
     if (y->esq != NULL) {
@@ -41,6 +41,64 @@ void rotacao_esquerda(NoFLA** raiz, NoFLA* x) {
     }
     y->esq = x;
     x->pai = y;
+}
+
+void rotacao_direita(NoFLA** raiz, NoFLA* y) {
+    NoFLA* x = y->esq;
+    y->esq = x->dir;
+    if (x->dir != NULL) {
+        x->dir->pai = y;
+    }
+    x->pai = y->pai;
+    if (y->pai == NULL) {
+        *raiz = x;
+    } else if (y == y->pai->dir) {
+        y->pai->dir = x;
+    } else {
+        y->pai->esq = x;
+    }
+    x->dir = y;
+    y->pai = x;
+}
+
+void insereFixup(NoFLA** raiz, NoFLA* z) {
+   NoFLA*y;
+   while (z->pai != NULL && z->pai->cor == VERMELHO) {
+       if (z->pai == z->pai->pai->esq) {
+           y = z->pai->pai->dir;
+           if (ehVermelho(y)) {
+               z->pai->cor = PRETO;
+               y->cor = PRETO;
+               z->pai->pai->cor = VERMELHO;
+               z = z->pai->pai;
+           } else {
+               if (z == z->pai->dir) {
+                   z = z->pai;
+                   rotacao_esquerda(raiz, z);
+               }
+               z->pai->cor = PRETO;
+               z->pai->pai->cor = VERMELHO;
+               rotacao_direita(raiz, z->pai->pai);
+           }
+       } else {
+           y = z->pai->pai->esq;
+           if (ehVermelho(y)) {
+               z->pai->cor = PRETO;
+               y->cor = PRETO;
+               z->pai->pai->cor = VERMELHO;
+               z = z->pai->pai;
+           } else {
+               if (z == z->pai->esq) {
+                   z = z->pai;
+                   rotacao_direita(raiz, z);    
+               }
+                z->pai->cor = PRETO;
+                z->pai->pai->cor = VERMELHO;
+                rotacao_esquerda(raiz, z->pai->pai);
+            }
+       }
+   }
+    (*raiz)->cor = PRETO;
 }
 
 
