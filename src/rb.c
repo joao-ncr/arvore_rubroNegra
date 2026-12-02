@@ -125,7 +125,7 @@ int insert(NoFLA** raiz, int valor) {
     z->esq = NULL;
     z->dir = NULL;
     z->cor = VERMELHO;
-    insereFixup(raiz, z);
+    insertFixup(raiz, z);
     return 1; // Sucesso na inserção
 }
 
