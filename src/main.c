@@ -8,7 +8,10 @@ int main(void) {
 
     do {
         exibeMenu();
-        if (!leInteiro(&opcao)) {
+        int resultado = leInteiro(&opcao);
+        if (resultado == -1) {
+            opcao = 0; // Fim da entrada: encerra como a opcao 0, liberando a memoria
+        } else if (resultado == 0) {
             printf("Entrada invalida, tente novamente.\n");
             opcao = -1;
             continue;
