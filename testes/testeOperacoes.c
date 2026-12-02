@@ -136,6 +136,22 @@ static void testaCarregarArquivoInexistente(void) {
     assert(raiz == NULL);
 }
 
+// Grava um arquivo truncado de proposito (um no incompleto, sem cor e sem os
+// marcadores de filho) e confere que carregarArvore detecta o erro, nao deixa
+// nenhum no alocado pela metade e nao mexe na arvore do chamador.
+static void testaCarregarArquivoTruncado(void) {
+    FILE* arquivo = fopen("teste_truncado.bin", "wb");
+    int chave = 5;
+    fwrite(&chave, sizeof(int), 1, arquivo); // Grava so a chave, sem a cor
+    fclose(arquivo);
+
+    NoFLA* raiz = NULL;
+    assert(carregarArvore(&raiz, "teste_truncado.bin") == 0);
+    assert(raiz == NULL);
+
+    remove("teste_truncado.bin");
+}
+
 int main(void) {
     testaBuscaEMinMax();
     testaAlturaEContagem();
@@ -144,6 +160,7 @@ int main(void) {
     testaVerificaDetectaViolacao();
     testaPersistenciaIdaEVolta();
     testaCarregarArquivoInexistente();
+    testaCarregarArquivoTruncado();
 
     printf("Todos os testes de operacoes passaram.\n");
     return 0;
