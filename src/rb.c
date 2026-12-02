@@ -105,7 +105,10 @@ int insert(NoFLA** raiz, int valor) {
 
     while (x != NULL) {
         y = x;
-        if (z->chave < x->chave) {
+        if (valor == x->chave) {
+            free(z);
+            return 0; // Chave repetida: nao insere
+        } else if (valor < x->chave) {
             x = x->esq;
         } else {
             x = x->dir;
