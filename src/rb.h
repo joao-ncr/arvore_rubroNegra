@@ -1,7 +1,7 @@
 #ifndef RB_H
 #define RB_H
 
-typedef struct NoFLA NoFLA;
+#include "no.h"
 
 NoFLA* criaArv();
 int ehVermelho(NoFLA* no);
