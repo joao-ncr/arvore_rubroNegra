@@ -10,7 +10,7 @@ int main() {
         insert(&raiz, valores[i]);
     }   
     
-    imprimearvore(raiz);
+    imprimeArvore(raiz);
     printf("\n");
     liberaArvore(raiz);
     return 0;
