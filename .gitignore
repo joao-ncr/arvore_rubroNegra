@@ -4,6 +4,7 @@ CLAUDE.md
 
 # Arquivo output de teste 
 testes/testando
+testes/teste
 
 
 # Build artifacts (C/C++)
@@ -25,7 +26,8 @@ obj/
 *.dat
 
 # Resultados de experimentos (gerados por script, nao sao codigo-fonte)
-experimentos/resultados/
+experimentos/resultados/*
+!experimentos/resultados/.gitkeep
 *.csv
 *.log
 
