@@ -39,7 +39,16 @@ static double microssegundosPorOperacao(clock_t inicio, clock_t fim, int n) {
     return (segundosTotais * 1e6) / n;
 }
 
-static void rodaInstancia(int n, const char* ordem, int* chaves) {
+static void escreveLinhaCsv(FILE* csv, int n, const char* ordem, const char* arvore, int alturaValor,
+                             double tempoInsercao, double tempoBusca, double tempoRemocao) {
+    if (csv == NULL) {
+        return;
+    }
+    fprintf(csv, "%d,%s,%s,%d,%.3f,%.3f,%.3f\n",
+            n, ordem, arvore, alturaValor, tempoInsercao, tempoBusca, tempoRemocao);
+}
+
+static void rodaInstancia(int n, const char* ordem, int* chaves, FILE* csv) {
     clock_t inicio, fim;
     char motivo[TAMANHO_MOTIVO];
 
@@ -106,6 +115,9 @@ static void rodaInstancia(int n, const char* ordem, int* chaves) {
            tempoInsercaoRN, tempoBuscaRN, tempoRemocaoRN);
     printf("%*s| ABB: altura=%-4d              ins=%8.3f us  busca=%8.3f us  rem=%8.3f us\n",
            34, "", alturaABBValor, tempoInsercaoABB, tempoBuscaABB, tempoRemocaoABB);
+
+    escreveLinhaCsv(csv, n, ordem, "RN", alturaRN, tempoInsercaoRN, tempoBuscaRN, tempoRemocaoRN);
+    escreveLinhaCsv(csv, n, ordem, "ABB", alturaABBValor, tempoInsercaoABB, tempoBuscaABB, tempoRemocaoABB);
 }
 
 // Experimento 5 do enunciado: salva e carrega uma arvore com 10^4 nos e confere
@@ -152,17 +164,30 @@ int main(void) {
     printf("Altura da arvore vs. ABB comum, e tempo de insercao/busca/remocao (em microssegundos por operacao)\n");
     printf("---------------------------------------------------------------------------------------------------\n");
 
+    // CSV para alimentar tabelas/graficos (experimentos/resultados/ e *.csv ficam fora do git,
+    // de proposito, ja que sao saida gerada e nao codigo-fonte).
+    FILE* csv = fopen("experimentos/resultados/experimentos.csv", "w");
+    if (csv != NULL) {
+        fprintf(csv, "n,ordem,arvore,altura,tempo_insercao_us,tempo_busca_us,tempo_remocao_us\n");
+    } else {
+        fprintf(stderr, "Aviso: nao foi possivel abrir experimentos/resultados/experimentos.csv para escrita.\n");
+    }
+
     for (int t = 0; t < numTamanhos; t++) {
         int n = tamanhos[t];
         int* chaves = (int*)malloc(sizeof(int) * n);
 
         preencheCrescente(chaves, n);
-        rodaInstancia(n, "crescente", chaves);
+        rodaInstancia(n, "crescente", chaves, csv);
 
         preencheDecrescente(chaves, n);
-        rodaInstancia(n, "decrescente", chaves);
+        rodaInstancia(n, "decrescente", chaves, csv);
 
         free(chaves);
+    }
+
+    if (csv != NULL) {
+        fclose(csv);
     }
 
     testaPersistencia10mil();
