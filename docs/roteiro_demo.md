@@ -20,7 +20,7 @@ errado ao vivo, carregue o `.bin` de reserva e continue a partir dele.
    - Opção 5 → observar qual chave está `[P]` (preta) e não é a raiz
    - Opção 3 → remover essa chave
    - Opção 8 → verificar propriedades de novo (continua válida: o
-     `deleteFixup` corrigiu o rebalanceamento)
+     `removerFixup` corrigiu o rebalanceamento)
 
 4. **Salvar, sair, reabrir, carregar**
    - Opção 9 → salvar em `demo.bin`

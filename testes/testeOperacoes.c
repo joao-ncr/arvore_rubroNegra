@@ -12,7 +12,7 @@ static void testaBuscaEMinMax(void) {
     int valores[] = {10, 20, 30, 15, 25, 5, 1, 8};
     int n = sizeof(valores) / sizeof(valores[0]);
     for (int i = 0; i < n; i++) {
-        insert(&raiz, valores[i]);
+        insere(&raiz, valores[i]);
     }
 
     assert(buscaChave(raiz, 25) != NULL);
@@ -31,12 +31,12 @@ static void testaAlturaEContagem(void) {
     assert(minimo(raiz) == NULL);
     assert(maximo(raiz) == NULL);
 
-    insert(&raiz, 42);
+    insere(&raiz, 42);
     assert(altura(raiz) == 1);
     assert(contaNos(raiz) == 1);
 
     for (int i = 1; i <= 15; i++) {
-        insert(&raiz, i);
+        insere(&raiz, i);
     }
     assert(contaNos(raiz) == 16);
     assert(altura(raiz) <= 2 * 5); // log2(16)=4, rubro-negra garante altura <= 2*log2(n+1)
@@ -49,7 +49,7 @@ static void testaRemocaoPorChave(void) {
     int valores[] = {10, 20, 30, 15, 25, 5, 1, 8};
     int n = sizeof(valores) / sizeof(valores[0]);
     for (int i = 0; i < n; i++) {
-        insert(&raiz, valores[i]);
+        insere(&raiz, valores[i]);
     }
 
     assert(removeChave(&raiz, 20) == 1);
@@ -64,7 +64,7 @@ static void testaVerificaArvoreValida(void) {
     NoFLA* raiz = criaArv();
     char motivo[TAMANHO_MOTIVO];
     for (int i = 1; i <= 20; i++) {
-        insert(&raiz, i);
+        insere(&raiz, i);
     }
     assert(verificaPropriedades(raiz, motivo, TAMANHO_MOTIVO) == 1);
     liberaArvore(raiz);
@@ -100,7 +100,7 @@ static void testaVerificaDetectaViolacao(void) {
 static void testaPersistenciaIdaEVolta(void) {
     NoFLA* original = criaArv();
     for (int i = 1; i <= 50; i++) {
-        insert(&original, i * 7 % 97);
+        insere(&original, i * 7 % 97);
     }
 
     assert(salvarArvore(original, "teste_persistencia.bin") == 1);
