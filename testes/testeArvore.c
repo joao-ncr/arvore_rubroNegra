@@ -65,4 +65,41 @@ int main() {
     assert(removeChave(&raiz, 15) == 1);
     confere(raiz);
     liberaArvore(raiz);
-    printf("OK: remocao de folha\n")
+    printf("OK: remocao de folha\n");
+
+ // Remover nó com um filho (30 só tem o filho 25)
+    raiz = arvoreBase();
+    assert(removeChave(&raiz, 30) == 1);
+    confere(raiz);
+    liberaArvore(raiz);
+    printf("OK: remocao de no com um filho\n");
+
+ // Remover nó com dois filhos (10)
+    raiz = arvoreBase();
+    assert(removeChave(&raiz, 10) == 1);
+    confere(raiz);
+    liberaArvore(raiz);
+    printf("OK: remocao de no com dois filhos\n");
+
+// Remover a raiz (20)
+    raiz = arvoreBase();
+    assert(removeChave(&raiz, 20) == 1);
+    confere(raiz);
+    liberaArvore(raiz);
+    printf("OK: remocao da raiz\n");
+
+// Remover todas as chaves
+    raiz = criaArv();
+    for (int i = 1; i <= 1000; i++) {
+        insert(&raiz, i);
+    }
+    for (int i = 1; i <= 1000; i++) {
+        assert(removeChave(&raiz, i) == 1);
+        confere(raiz);
+    }
+    assert(raiz == NULL);
+    printf("OK: remover todas as chaves\n");
+
+    printf("\nTodos os testes passaram.\n");
+    return 0;
+}
