@@ -131,7 +131,7 @@ static Resultado rodaRN(const int* chaves, const int* ordemAleatoria, int n) {
 #endif
         clock_t inicio = clock();
         for (int i = 0; i < n; i++) {
-            insert(&raiz, chaves[i]);
+            insere(&raiz, chaves[i]);
         }
         tInsercao += clock() - inicio;
 #ifdef RB_CONTA_ROTACOES
@@ -306,7 +306,7 @@ static int testaPersistencia(int n) {
 
     NoFLA* original = criaArv();
     for (int i = 0; i < n; i++) {
-        insert(&original, chaves[i]);
+        insere(&original, chaves[i]);
     }
     free(chaves);
 

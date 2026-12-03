@@ -56,7 +56,7 @@ static void opcaoInserir(NoFLA** raiz) {
         printf("A chave -1 e reservada como marcador de no vazio na persistencia; escolha outra chave.\n");
         return;
     }
-    if (!insert(raiz, chave)) {
+    if (!insere(raiz, chave)) {
         printf("A chave %d ja existe na arvore.\n", chave);
         return;
     }

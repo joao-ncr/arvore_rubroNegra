@@ -36,27 +36,38 @@ rubro-negra cresce em O(log n) e fica sempre abaixo do limite teórico.
 
 | N | Árvore | Inserção | Busca | Remoção |
 |---:|---|---:|---:|---:|
-| 1.000 | RN | 0,064 | 0,049 | 0,079 |
-| 1.000 | ABB | 0,709 | 0,882 | 0,431 |
-| 10.000 | RN | 0,082 | 0,090 | 0,139 |
-| 10.000 | ABB | 19,115 | 19,904 | 9,571 |
-| 100.000 | RN | 0,156 | 0,248 | 0,270 |
-| 100.000 | ABB | 80,779 | 109,266 | 77,993 |
+| 1.000 | RN | 0,270 | 0,050 | 0,150 |
+| 1.000 | ABB | 2,560 | 2,430 | 1,350 |
+| 10.000 | RN | 0,270 | 0,250 | 0,340 |
+| 10.000 | ABB | 28,880 | 26,160 | 14,380 |
+| 100.000 | RN | 0,250 | 0,380 | 0,660 |
+| 100.000 | ABB | 327,260 | 299,310 | 202,970 |
 
 Ordem decrescente: mesmos padrões (tabela completa no CSV).
 
-- **RN:** o tempo por operação quase não muda quando N cresce 100× (de ~0,06 para
-  ~0,2 µs), comportamento O(log n).
+- **RN:** o tempo por operação quase não muda quando N cresce 100× (fica em torno
+  de 0,25–0,66 µs), comportamento O(log n).
 - **ABB:** o tempo por operação cresce junto com N (O(n) por operação). Com
-  N = 10⁵, a RN é cerca de **500× mais rápida na inserção** e **440× na busca**.
-- A remoção na ABB custa cerca de metade da busca porque, à medida que as chaves
-  saem, a lista fica mais curta.
+  N = 10⁵, a RN é cerca de **1300× mais rápida na inserção** e **790× na busca**.
+- A remoção na ABB custa menos que a busca porque, à medida que as chaves
+  saem na ordem aleatória, a lista (degenerada) fica mais curta a cada remoção.
 
 ## 3. Rotações por inserção
 
-**Pendente da Frente 1.** O contador precisa ficar no `rb.c`. Quando ele
-existir, o `experimentos.c` grava a coluna `rotacoes_por_insercao` sem nenhuma
-outra mudança (ver "Pendências da Frente 1" no README).
+| N | Rotações por inserção (RN) |
+|---:|---:|
+| 1.000 | 0,983 |
+| 10.000 | 0,998 |
+| 100.000 | 1,000 |
+
+Contador adicionado em `rb.c` (`zeraRotacoes`/`obtemRotacoes`, incrementado em
+`rotacao_esquerda`/`rotacao_direita`) e somado por `experimentos.c` entre
+`zeraRotacoes()` e `obtemRotacoes()` em cada rodada de inserção, antes de
+dividir pelo número de inserções. O valor fica estável e próximo de 1 rotação
+por inserção, bem abaixo do pior caso teórico (até 2 rotações por inserção na
+correção de inserção da árvore rubro-negra) — a maior parte das correções de
+inserção é resolvida só recolorindo, sem precisar rotacionar. O resultado é
+igual em ordem crescente e decrescente.
 
 ## 4. Verificação das propriedades
 

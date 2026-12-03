@@ -98,6 +98,7 @@ Para minimizar conflitos de merge, cada integrante deve ser "dono" de um conjunt
 │   └── abb.h / abb.c             # ABB simples, usada só nos experimentos
 ├── testes/
 │   ├── mainTest.c                # teste rápido do núcleo (inserção + impressão)
+│   ├── testeArvore.c             # testes de estresse do núcleo (1000 inserções, remoção dos 4 casos)
 │   └── testeOperacoes.c          # testes com assert das operações, verificação e persistência
 ├── experimentos/
 │   ├── experimentos.c            # RN vs. ABB: altura, tempo, rotações, verificação e persistência
@@ -125,6 +126,8 @@ Testes das operações, verificação e persistência:
 ```bash
 gcc -Wall -Wextra -std=c11 testes/testeOperacoes.c src/rb.c src/operacoes.c src/verifica.c src/persistencia.c -o testeOperacoes
 ./testeOperacoes
+gcc -Wall -Wextra -std=c11 testes/testeArvore.c src/rb.c src/operacoes.c src/verifica.c -o testeArvore
+./testeArvore
 ```
 
 Experimentos comparativos (rubro-negra vs. ABB simples), sempre a partir da raiz
@@ -141,23 +144,14 @@ resultado que o experimento deve mostrar.
 
 As tabelas e a leitura dos resultados estão em `docs/resultados_experimentos.md`.
 
-## Pendências da Frente 1 (núcleo: `rb.h` / `rb.c`)
+## Status
 
-A Frente 2 (operações, verificação, persistência, menu, ABB e experimentos) está concluída. Falta o seguinte na Frente 1:
+As duas frentes estão concluídas e integradas em `main`:
 
-1. **Contador de rotações (obrigatório: experimento 3).** Em `rb.h`:
-
-   ```c
-   #define RB_CONTA_ROTACOES
-   void zeraRotacoes(void);
-   long obtemRotacoes(void);
-   ```
-
-   Em `rb.c`: um contador `static long` incrementado em `rotacao_esquerda` e
-   `rotacao_direita`, mais as duas funções. Com isso, o `experimentos.c` passa a
-   medir as rotações por inserção, sem nenhuma outra mudança.
-2. **`testes/mainTest.c`:** o tempo medido para 8 inserções (microssegundos) não
-   tem valor experimental; os tempos oficiais estão nos experimentos.
-3. **Opcional:** renomear `delete` (palavra reservada em C++) para manter os nomes
-   em português (por exemplo, `remover`). Exige trocar a chamada em
-   `src/operacoes.c`.
+- **Frente 1** (núcleo `rb.h`/`rb.c`): inserção, remoção, rotações com nomes em
+  português (`insere`, `remover`, `insereFixup`, `removerFixup`, `transplante`)
+  e o contador de rotações (`zeraRotacoes`/`obtemRotacoes`, usado pelo
+  experimento 3).
+- **Frente 2** (operações, verificação, persistência, menu, ABB, experimentos):
+  todas as funções pedidas no enunciado, testadas e com dados reais coletados
+  (ver `docs/resultados_experimentos.md`).

@@ -63,12 +63,12 @@ int contaNos(NoFLA* raiz) {
     return 1 + contaNos(raiz->esq) + contaNos(raiz->dir);
 }
 
-// Busca a chave e delega a remocao para o "motor" da arvore (delete, em rb.c).
+// Busca a chave e delega a remocao para o "motor" da arvore (remover, em rb.c).
 int removeChave(NoFLA** raiz, int chave) {
     NoFLA* no = buscaChave(*raiz, chave);
     if (no == NULL) {
         return 0; // Chave nao existe
     }
-    delete(raiz, no);
+    remover(raiz, no);
     return 1;
 }
