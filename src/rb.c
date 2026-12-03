@@ -4,6 +4,16 @@
 #include "rb.h"
 
 
+static long contadorRotacoes = 0;
+
+void zeraRotacoes(void) {
+    contadorRotacoes = 0;
+}
+
+long obtemRotacoes(void) {
+    return contadorRotacoes;
+}
+
 NoFLA* criaArv() {
     return NULL;
 }
@@ -16,6 +26,8 @@ int ehVermelho(NoFLA* no) {
 }
 
 void rotacao_esquerda(NoFLA** raiz, NoFLA* x) {
+
+    contadorRotacoes++; // Incrementa o contador de rotações
 
     NoFLA* y = x->dir;
     x->dir = y->esq;
@@ -35,6 +47,9 @@ void rotacao_esquerda(NoFLA** raiz, NoFLA* x) {
 }
 
 void rotacao_direita(NoFLA** raiz, NoFLA* y) {
+
+    contadorRotacoes++; // Incrementa o contador de rotações
+
     NoFLA* x = y->esq;
     y->esq = x->dir;
     if (x->dir != NULL) {
@@ -93,6 +108,7 @@ void insertFixup(NoFLA** raiz, NoFLA* z) {
 }
 
 int insert(NoFLA** raiz, int valor) {
+
     NoFLA* z = (NoFLA*)malloc(sizeof(NoFLA));
 
     if (z == NULL) {
@@ -183,8 +199,8 @@ NoFLA* arvoreMinima(NoFLA* no) {
 }
 
 
-//como x pode ser NULL, precisamos passar o pai de x como argumento para a função deleteFixup
-void deleteFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai) {
+//como x pode ser NULL, precisamos passar o pai de x como argumento para a função removerFixup
+void removerFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai) {
 
     NoFLA*w;
 
@@ -256,7 +272,7 @@ void deleteFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai) {
     }
 }
 
-void delete(NoFLA** raiz, NoFLA* z) {
+void remover(NoFLA** raiz, NoFLA* z) {
 
     NoFLA*y = z;
     Cor yOriginalCor = y->cor;
@@ -291,7 +307,7 @@ void delete(NoFLA** raiz, NoFLA* z) {
         }
         
         if (yOriginalCor == PRETO) {
-            deleteFixup(raiz, x, xPai);
+            removerFixup(raiz, x, xPai);
         }
 
         free(z);
