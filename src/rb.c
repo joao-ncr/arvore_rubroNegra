@@ -5,7 +5,7 @@
 
 
 static long contadorRotacoes = 0;
-
+//conta rotacoes
 void zeraRotacoes(void) {
     contadorRotacoes = 0;
 }
@@ -18,12 +18,16 @@ NoFLA* criaArv() {
     return NULL;
 }
 
+// Devolve 1 se o nó é vermelho. NULL (folha) conta como preto, então devolve 0
+
 int ehVermelho(NoFLA* no) {
      if (no != NULL && no->cor == VERMELHO) {
          return 1;
      }
      return 0 ;
 }
+
+// Rotação à esquerda em x, o filho direito y sobe e x vira filho esquerdo de y.
 
 void rotacao_esquerda(NoFLA** raiz, NoFLA* x) {
 
@@ -32,11 +36,11 @@ void rotacao_esquerda(NoFLA** raiz, NoFLA* x) {
     NoFLA* y = x->dir;
     x->dir = y->esq;
     if (y->esq != NULL) {
-        y->esq->pai = x;
+        y->esq->pai = x; // a sub arvore  esq passa a ser dir de x
     }
-    y->pai = x->pai;
+    y->pai = x->pai; // liga o pai de x ao pai de y
     if (x->pai == NULL) {
-        *raiz = y;
+        *raiz = y; // troca: y vura raiz 
     } else if (x == x->pai->esq) {
         x->pai->esq = y;
     } else {
@@ -46,6 +50,7 @@ void rotacao_esquerda(NoFLA** raiz, NoFLA* x) {
     x->pai = y;
 }
 
+// Rotação à direita em y: simétrica da rotação à esquerda
 void rotacao_direita(NoFLA** raiz, NoFLA* y) {
 
     contadorRotacoes++; // Incrementa o contador de rotações
@@ -67,45 +72,60 @@ void rotacao_direita(NoFLA** raiz, NoFLA* y) {
     y->pai = x;
 }
 
+
+//reconfigura  a arvore apos a rotacao
+// y é tio de z, irmão do pai
 void insereFixup(NoFLA** raiz, NoFLA* z) {
    NoFLA*y;
    while (z->pai != NULL && z->pai->cor == VERMELHO) {
-       if (z->pai == z->pai->pai->esq) {
+       if (z->pai == z->pai->pai->esq) { // pai é filho da esquerda do avô
            y = z->pai->pai->dir;
+
+           // caso 1: tio é vermelho
+           // recolore e sobe a arvore
            if (ehVermelho(y)) {
                z->pai->cor = PRETO;
                y->cor = PRETO;
                z->pai->pai->cor = VERMELHO;
                z = z->pai->pai;
            } else {
-               if (z == z->pai->dir) {
+               if (z == z->pai->dir) { // tio preto e z filho direito
+                // viara caso 2
                    z = z->pai;
                    rotacao_esquerda(raiz, z);
                }
+               // caso 3: tio preto e z filho esquerdo
+               // recolore e gira
                z->pai->cor = PRETO;
                z->pai->pai->cor = VERMELHO;
                rotacao_direita(raiz, z->pai->pai);
            }
        } else {
-           y = z->pai->pai->esq;
-           if (ehVermelho(y)) {
+
+           y = z->pai->pai->esq; // simetrico, pai é filho direito
+           if (ehVermelho(y)) { // caso 1
                z->pai->cor = PRETO;
                y->cor = PRETO;
                z->pai->pai->cor = VERMELHO;
                z = z->pai->pai;
            } else {
                if (z == z->pai->esq) {
+                // caso 2
                    z = z->pai;
                    rotacao_direita(raiz, z);    
                }
+               //caso 3
                 z->pai->cor = PRETO;
                 z->pai->pai->cor = VERMELHO;
                 rotacao_esquerda(raiz, z->pai->pai);
             }
        }
    }
-    (*raiz)->cor = PRETO;
+    (*raiz)->cor = PRETO; // raiz é smp preta
 }
+
+// inserir chave
+///1 se  inseriu e 0 se falhou ou se a chave já existe.
 
 int insere(NoFLA** raiz, int valor) {
 
@@ -116,8 +136,10 @@ int insere(NoFLA** raiz, int valor) {
     }
 
     z->chave = valor;
-    NoFLA* y = NULL;
+    NoFLA* y = NULL; // y sera pai do novo no
     NoFLA* x = *raiz;
+
+    // Desce pela árvore até achar a posição como em uma ABB
 
     while (x != NULL) {
         y = x;
@@ -132,7 +154,7 @@ int insere(NoFLA** raiz, int valor) {
     }
     z->pai = y;
     if (y == NULL) {
-        *raiz = z;
+        *raiz = z;// arvore vazia, z é a raiz
     } else if (z->chave < y->chave) {
         y->esq = z;
     } else {
@@ -140,7 +162,7 @@ int insere(NoFLA** raiz, int valor) {
     }
     z->esq = NULL;
     z->dir = NULL;
-    z->cor = VERMELHO;
+    z->cor = VERMELHO; // no novo: sempre é vermelho
     insereFixup(raiz, z);
     return 1; // Sucesso na inserção
 }
@@ -156,6 +178,8 @@ void liberaArvore(NoFLA* raiz) {
 
 }
 
+// Imprime um nó com recuo == nivel
+// mostra primeiro o lado direito.
 static void imprimeNo(NoFLA* no, int nivel) {
     if (no == NULL) {
         return;
@@ -177,7 +201,7 @@ void imprimeArvore(NoFLA* raiz) {
     imprimeNo(raiz, 0);
 }
 
-
+// troca subarvore u por v
 void transplante(NoFLA** raiz, NoFLA* u, NoFLA* v) {
     if (u->pai == NULL) {
         *raiz = v;
@@ -191,6 +215,7 @@ void transplante(NoFLA** raiz, NoFLA* u, NoFLA* v) {
     }
 }
 
+// Menor chave da subárvore (desce sempre pela esquerda).
 NoFLA* arvoreMinima(NoFLA* no) {
     while (no->esq != NULL) {
         no = no->esq;
@@ -198,16 +223,19 @@ NoFLA* arvoreMinima(NoFLA* no) {
     return no;
 }
 
-
+// Conserta a árvore depois da remoção de um nó preto
+// x carrega um "preto extra". Como x pode ser NULL (que não tem pai)
+// w é o irmão de x.
 //como x pode ser NULL, precisamos passar o pai de x como argumento para a função removerFixup
 void removerFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai) {
 
     NoFLA*w;
 
     while (x != *raiz && !ehVermelho(x)) {
-        if (x == xPai->esq) {
+        if (x == xPai->esq) { // x é filho esquerdo
             w = xPai->dir;
             // Tratando caso 1: w é vermelho
+            // gira e vira caso 2, 3 ou 4
             if (ehVermelho(w)) {
                 w->cor = PRETO;
                 xPai->cor = VERMELHO;
@@ -216,6 +244,7 @@ void removerFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai) {
             }
 
             // Tratando caso 2: w é preto e ambos os filhos de w são pretos
+            // Preto extra sobe
 
             if (!ehVermelho(w->esq) && !ehVermelho(w->dir)) {
                 w->cor = VERMELHO;
@@ -224,6 +253,7 @@ void removerFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai) {
             } else {
 
             // Trantando caso 3: w é preto e o filho direito de w é preto, mas o filho esquerdo de w é vermelho
+            // Vira caso 4
                 if (!ehVermelho(w->dir)) {
                     w->esq->cor = PRETO;
                     w->cor = VERMELHO;
@@ -231,6 +261,7 @@ void removerFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai) {
                     w = xPai->dir;
                 }
             // Tratando caso 4: w é preto e o filho direito de w é vermelho
+            // gira e termina
                 w->cor = xPai->cor;
                 xPai->cor = PRETO;
                 w-> dir-> cor = PRETO;
@@ -272,6 +303,9 @@ void removerFixup(NoFLA** raiz, NoFLA* x, NoFLA* xPai) {
     }
 }
 
+// Remove o nó z da árvore
+// y é o nó que sai do lugar (ou se move) e x é quem ocupa o lugar de y
+// Só precisa de conserto se o nó que saiu era preto (yOriginalCor)
 void remover(NoFLA** raiz, NoFLA* z) {
 
     NoFLA*y = z;
@@ -279,15 +313,16 @@ void remover(NoFLA** raiz, NoFLA* z) {
     NoFLA*x;
     NoFLA*xPai; // Variável para armazenar o pai de x
 
-    if (z->esq == NULL) {
+    if (z->esq == NULL) { // z não tem filho esquerdo, o filho direito toma o lugar de z
         x = z->dir;
         xPai = z->pai; // Atualiza o pai de x
         transplante(raiz, z, z->dir);
-        } else if (z->dir == NULL) {
+        } else if (z->dir == NULL) { // z só tem filho esquerdo, ele toma o lugar de z
             x=z->esq;
             xPai = z->pai; // Atualiza o pai de x       
             transplante(raiz, z, z->esq);
         } else {
+            // z tem dois filhos, o sucessor (menor da direita) toma o lugar de z
             y = arvoreMinima(z->dir);
             yOriginalCor = y->cor;
             x = y->dir;
@@ -303,7 +338,7 @@ void remover(NoFLA** raiz, NoFLA* z) {
         transplante(raiz, z, y);
             y->esq = z->esq;
             y->esq->pai = y;
-            y->cor = z->cor;
+            y->cor = z->cor; // y herda a cor de z
         }
         
         if (yOriginalCor == PRETO) {

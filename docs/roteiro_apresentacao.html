@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Roteiro do dia — Apresentação Árvore Rubro-Negra</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a23; --panel2:#1d2130; --text:#e6e8ef; --muted:#9aa3b8;
+    --accent:#6ea8fe; --good:#4fd1a5; --warn:#ff6b6b; --line:#2a2f3d; --code:#11131a;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI",system-ui,Arial,sans-serif; line-height:1.6;}
+  .layout{display:flex; max-width:1180px; margin:0 auto;}
+  nav{position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; width:260px; padding:28px 16px; border-right:1px solid var(--line); flex-shrink:0;}
+  nav h2{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 12px;}
+  nav a{display:block; color:var(--text); text-decoration:none; font-size:13.5px; padding:5px 9px; border-radius:6px; margin-bottom:1px;}
+  nav a:hover{background:var(--panel2);}
+  main{flex:1; padding:36px 50px 100px; min-width:0;}
+  .backlinks{margin-bottom:20px; display:flex; gap:8px; flex-wrap:wrap;}
+  .backlinks a{font-size:12.5px; color:var(--accent); text-decoration:none; border:1px solid var(--accent); padding:4px 10px; border-radius:20px;}
+  .backlinks a:hover{background:#17233a;}
+  h1{font-size:27px; margin-bottom:4px;}
+  .subtitle{color:var(--muted); margin-bottom:28px; font-size:14px;}
+  h2{font-size:20px; margin-top:46px; padding-top:9px; border-top:1px solid var(--line); display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .tag{font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; padding:2px 9px; border-radius:20px; font-weight:600;}
+  .tag.mine{background:#16241e; color:var(--good); border:1px solid var(--good);}
+  .tag.partner{background:#241a1a; color:var(--muted); border:1px solid var(--muted);}
+  .tag.joint{background:#1a1f3a; color:var(--accent); border:1px solid var(--accent);}
+  h3{font-size:15.5px; color:#fff; margin-top:26px;}
+  p{color:#d6d9e3;}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px;}
+  th,td{text-align:left; padding:8px 11px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{color:var(--muted); font-weight:600; text-transform:uppercase; font-size:10.5px;}
+  code{background:var(--code); padding:2px 6px; border-radius:4px; font-size:12.5px; color:#cfe3ff;}
+  pre{background:var(--code); border:1px solid var(--line); border-radius:8px; padding:13px 15px; overflow-x:auto; font-size:12.5px; line-height:1.6;}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin:14px 0;}
+  .step .stephead{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
+  .step .stephead b{color:#fff; font-size:15px;}
+  .step .timebadge{font-size:11px; color:var(--muted); background:var(--panel2); padding:2px 9px; border-radius:20px; white-space:nowrap;}
+  .step .filebadge{font-size:11.5px; color:var(--accent); font-family:monospace;}
+  .step .label{font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-top:10px; margin-bottom:3px;}
+  .step .label:first-of-type{margin-top:0;}
+  .note{background:#16241e; border-left:3px solid var(--good); padding:11px 15px; border-radius:0 8px 8px 0; margin:12px 0; font-size:13.5px;}
+  .warn{background:#241a1a; border-left:3px solid var(--warn); padding:11px 15px; border-radius:0 8px 8px 0; margin:12px 0; font-size:13.5px;}
+  .qa{border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin:12px 0; background:var(--panel);}
+  .qa .q{color:#fff; font-weight:600; font-size:14px; margin-bottom:6px;}
+  .qa .a{font-size:13.5px; color:#d6d9e3;}
+  ul,ol{color:#d6d9e3; padding-left:22px;}
+  li{margin-bottom:5px;}
+  .checklist li{list-style:none; margin-bottom:7px;}
+  .checklist li::before{content:"☐ "; color:var(--accent);}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px;}
+  @media(max-width:900px){ nav{display:none;} main{padding:26px;} }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav>
+  <h2>Roteiro</h2>
+  <a href="#timeline">Linha do tempo (10-15 min)</a>
+  <a href="#janelas">Janelas abertas antes de entrar</a>
+  <a href="#build">Passo 0 — Build antes de entrar</a>
+  <a href="#passo1">Passo 1 — abrir e popular a árvore</a>
+  <a href="#passo2">Passo 2 — busca e exibição</a>
+  <a href="#passo3">Passo 3 — métricas e verificação</a>
+  <a href="#passo4">Passo 4 — persistência (salvar)</a>
+  <a href="#passo5">Passo 5 — remover e verificar de novo</a>
+  <a href="#passo6">Passo 6 — carregar e provar independência</a>
+  <a href="#passo7">Passo 7 — sair sem vazamento</a>
+  <a href="#passo8">Passo 8 — gráficos (item 5)</a>
+  <a href="#testes-opcional">Extra — se perguntarem sobre testes</a>
+  <a href="#qa-nucleo">Q&A — núcleo (rb.c)</a>
+  <a href="#qa-minha">Q&A — minha parte</a>
+  <a href="#qa-geral">Q&A — projeto geral</a>
+  <a href="#checklist">Checklist final</a>
+</nav>
+
+<main>
+
+<div class="backlinks">
+  <a href="estudo_rubro_negra.html">📘 Teoria (ABB + Rubro-Negra)</a>
+  <a href="alinhamento_pratica.html">🔗 Alinhamento código ↔ teoria (minha parte)</a>
+</div>
+
+<h1>Roteiro do dia — Apresentação</h1>
+<p class="subtitle">Árvore Rubro-Negra em C · STCO01 · apresentação 10–15 min + 5 min de perguntas. Este roteiro é passo a passo de execução — qual arquivo rodar, em que ordem, o que vai aparecer na tela e o que dizer. Não é material a mostrar à banca.</p>
+
+<h2 id="timeline">Linha do tempo — os 10-15 minutos <span class="tag joint">conjunto</span></h2>
+<p>A fala é dividida por quem escreveu cada parte do código (Opção A: núcleo vs. suporte/interface). Minha janela é o item 4 (demo ao vivo) e metade do item 5.</p>
+<table>
+<tr><th>Minuto</th><th>Requisito</th><th>Quem</th><th>Arquivo/tela em foco</th></tr>
+<tr><td>0:00–2:30</td><td>1. Problema e as 5 propriedades</td><td>Dupla</td><td>slides/quadro, sem terminal</td></tr>
+<tr><td>2:30–5:00</td><td>2-3. Decisões de projeto, rotações, casos</td><td>Dupla</td><td><code>src/rb.c</code> (trechos no slide)</td></tr>
+<tr><td>5:00–9:00</td><td><b>4. Demo ao vivo do menu</b></td><td><b>Eu</b></td><td>terminal com <code>./arvore</code> rodando — ver Passos 1 a 7 abaixo</td></tr>
+<tr><td>9:00–12:00</td><td>5. Resultados experimentais</td><td>Dupla (gráficos 1-3) + <b>Eu</b> (gráfico 4 e persistência)</td><td><code>docs/graficos/*.png</code> — ver Passo 8</td></tr>
+<tr><td>12:00–15:00</td><td>Perguntas</td><td>Os dois</td><td>seções Q&A abaixo</td></tr>
+</table>
+<div class="note">Minha janela real de terminal é de ~4 minutos (Passos 1-7). Se sobrar tempo, não insiro chaves extras — alongar a demo rouba tempo do item 5, que também é parte da nota.</div>
+
+<h2 id="janelas">Janelas que preciso ter abertas antes de entrar <span class="tag mine">minha responsabilidade</span></h2>
+<ol>
+  <li><b>Terminal 1</b> (o único que uso ao vivo): aberto na raiz do repositório, pronto para rodar <code>./arvore</code>. É o único terminal que a banca vai ver em uso.</li>
+  <li><b>Visualizador de imagens</b> com os 4 PNGs de <code>docs/graficos/</code> já abertos em abas/janelas, na ordem 1→4.</li>
+  <li><b>Este roteiro</b> aberto numa segunda tela ou no celular — nunca na tela compartilhada.</li>
+</ol>
+<p>Não preciso de um segundo terminal: os testes (<code>testeOperacoes</code>, <code>testeArvore</code>) e os experimentos só rodam se a banca perguntar explicitamente — ver seção "Extra" mais abaixo.</p>
+
+<h2 id="build">Passo 0 — Build antes de entrar na sala <span class="tag mine">minha responsabilidade</span></h2>
+<div class="warn"><b>Já validado agora</b> (compilação limpa, sem warnings, testes passando): programa principal, <code>testeOperacoes</code> e <code>testeArvore</code>. Mesmo assim, recompile de novo pouco antes de entrar — não confie em um binário de dias atrás.</div>
+<div class="step">
+  <div class="stephead"><b>Compilar o programa principal</b><span class="timebadge">~5s</span></div>
+  <div class="filebadge">entrada: src/*.c  →  saída: ./arvore</div>
+  <pre>cd Arvore_rubro_negra
+gcc -Wall -Wextra -std=c11 src/*.c -o arvore</pre>
+  <div class="label">Por quê</div>
+  <p>Esse é o único binário usado durante a demo em sala (item 4). Compila os 8 pares .c/.h de <code>src/</code> (<code>no.h</code>, <code>rb</code>, <code>operacoes</code>, <code>verifica</code>, <code>persistencia</code>, <code>menu</code>, <code>main</code>; <code>abb.c</code> fica fora da demo, só é usado nos experimentos).</div>
+</div>
+<p>Os gráficos do item 5 (<code>docs/graficos/*.png</code>) já estão gerados — não rode <code>experimentos/experimentos.c</code> ao vivo (leva ~1 minuto e não agrega nada rodar na frente da banca).</p>
+
+<h2 id="passo1">Passo 1 — abrir o menu e inserir as 7 chaves <span class="tag mine">minha responsabilidade</span></h2>
+<div class="step">
+  <div class="stephead"><b>Rodar o binário e inserir</b><span class="timebadge">~30s</span></div>
+  <div class="filebadge">terminal: ./arvore  →  código por trás: src/menu.c (opção 1) → src/rb.c (insere)</div>
+  <pre>./arvore
+1 → 10
+1 → 20
+1 → 30
+1 → 15
+1 → 5
+1 → 25
+1 → 1</pre>
+  <div class="label">O que aparece na tela</div>
+  <p>O menu numerado reaparece depois de cada inserção, sem mensagem de erro (nenhuma dessas chaves é duplicada nem é -1).</p>
+  <div class="label">O que falar</div>
+  <p>"Vou inserir 10, 20, 30, 15, 5, 25 e 1. Cada inserção entra como vermelho e já sai balanceada — se alguém quiser ver o número de rotações, isso aparece no experimento (gráfico 3), mas aqui o menu já devolve a árvore corrigida a cada chamada."</p>
+</div>
+
+<h2 id="passo2">Passo 2 — buscar e exibir (opções 2, 4, 5) <span class="tag mine">minha responsabilidade</span></h2>
+<div class="step">
+  <div class="stephead"><b>Buscar a chave 15</b><span class="timebadge">~10s</span></div>
+  <div class="filebadge">opção 2 → src/operacoes.c (busca)</div>
+  <pre>2 → 15</pre>
+  <div class="label">O que aparece</div>
+  <p>"Chave encontrada."</p>
+  <div class="label">O que falar</div>
+  <p>"Busca O(h): desce comparando, sem percorrer a árvore inteira."</p>
+</div>
+<div class="step">
+  <div class="stephead"><b>Em-ordem</b><span class="timebadge">~10s</span></div>
+  <div class="filebadge">opção 4 → src/operacoes.c (emOrdem)</div>
+  <pre>4</pre>
+  <div class="label">O que aparece</div>
+  <p><code>1 5 10 15 20 25 30</code></p>
+  <div class="label">O que falar</div>
+  <p>"Confirma visualmente que a invariante de busca continua valendo, mesmo depois de rotações."</p>
+</div>
+<div class="step">
+  <div class="stephead"><b>Árvore indentada com cores</b><span class="timebadge">~15s</span></div>
+  <div class="filebadge">opção 5 → src/rb.c (impressão)</div>
+  <pre>5</pre>
+  <div class="label">O que aparece</div>
+  <p>Estrutura indentada com <code>[P]</code> preto e <code>[V]</code> vermelho em cada nó.</p>
+  <div class="label">O que falar</div>
+  <p>"Dá pra confirmar visualmente a propriedade 4: nenhum vermelho tem filho vermelho."</p>
+</div>
+
+<h2 id="passo3">Passo 3 — métricas e verificação (opções 6, 7, 8) <span class="tag mine">minha responsabilidade</span></h2>
+<div class="step">
+  <div class="stephead"><b>Mínimo/Máximo e Altura/Contagem</b><span class="timebadge">~15s</span></div>
+  <div class="filebadge">opções 6 e 7 → src/operacoes.c</div>
+  <pre>6
+7</pre>
+  <div class="label">O que aparece</div>
+  <p>Mínimo 1 / Máximo 30; Altura 4 / 7 nós.</p>
+  <div class="label">O que falar</div>
+  <p>"7 nós, altura 4. O limite teórico é <code>2·log₂(8) = 6</code> — estamos bem dentro da garantia."</p>
+</div>
+<div class="step">
+  <div class="stephead"><b>Verificar as 5 propriedades</b><span class="timebadge">~10s</span></div>
+  <div class="filebadge">opção 8 → src/verifica.c</div>
+  <pre>8</pre>
+  <div class="label">O que aparece</div>
+  <p>"Árvore válida."</p>
+  <div class="label">O que falar</div>
+  <p>"Essa opção roda as 5 checagens de verifica.c. É a mesma função que sustenta o gráfico 4 do item 5."</p>
+</div>
+
+<h2 id="passo4">Passo 4 — salvar em arquivo binário (opção 9) <span class="tag mine">minha responsabilidade</span></h2>
+<div class="step">
+  <div class="stephead"><b>Salvar com os 7 nós ainda intactos</b><span class="timebadge">~10s</span></div>
+  <div class="filebadge">opção 9 → src/persistencia.c (salvarArvore/salvarNo)</div>
+  <pre>9 → demo.bin</pre>
+  <div class="label">O que falar</div>
+  <p>"Serializa em pré-ordem: chave e cor de cada nó, -1 para folha vazia. Guardo esse estado agora, com a chave 5 ainda presente, de propósito — vai importar no Passo 6."</p>
+</div>
+
+<h2 id="passo5">Passo 5 — remover e verificar de novo (opções 3, 8) <span class="tag mine">minha responsabilidade</span></h2>
+<div class="step">
+  <div class="stephead"><b>Remover a chave 5 e reverificar</b><span class="timebadge">~15s</span></div>
+  <div class="filebadge">opção 3 → src/rb.c (remove) · opção 8 → src/verifica.c</div>
+  <pre>3 → 5
+8</pre>
+  <div class="label">O que aparece</div>
+  <p>"Chave removida."; depois "Árvore válida."</p>
+  <div class="label">O que falar</div>
+  <p>"Removi uma chave e a verificação continua passando — mesmo remoção de nó preto, que é o caso difícil do fixup, mantém as 5 propriedades."</p>
+</div>
+
+<h2 id="passo6">Passo 6 — carregar e provar independência (opção 10) <span class="tag mine">minha responsabilidade</span></h2>
+<div class="step">
+  <div class="stephead"><b>Carregar o mesmo demo.bin salvo no Passo 4</b><span class="timebadge">~20s</span></div>
+  <div class="filebadge">opção 10 → src/persistencia.c (carregarArvore/carregarNo)</div>
+  <pre>10 → demo.bin
+4</pre>
+  <div class="label">O que aparece</div>
+  <p>Em-ordem volta a mostrar <code>1 5 10 15 20 25 30</code> — os 7 nós, com a chave 5 de volta.</p>
+  <div class="label">O que falar</div>
+  <p>"Esse é o ponto mais interessante da demo: esse arquivo foi salvo <i>antes</i> de eu remover a chave 5. Ao carregar, ela volta — prova ao vivo que persistência e estado em memória são independentes, e que o carregamento reconstrói os ponteiros <code>pai</code> do zero, já que eles não são salvos no arquivo."</p>
+</div>
+
+<h2 id="passo7">Passo 7 — encerrar (opção 0) <span class="tag mine">minha responsabilidade</span></h2>
+<div class="step">
+  <div class="stephead"><b>Sair do menu</b><span class="timebadge">~5s</span></div>
+  <div class="filebadge">opção 0 → src/rb.c (liberaArvore, pós-ordem)</div>
+  <pre>0</pre>
+  <div class="label">O que falar</div>
+  <p>"Libera toda a memória em pós-ordem antes de encerrar — sem vazamento."</p>
+</div>
+
+<div class="note"><b>Sequência completa, de uma vez, para decorar ou deixar na segunda tela:</b>
+<pre>./arvore
+1 → 10        (Inserir chave 10)
+1 → 20        (Inserir chave 20)
+1 → 30        (Inserir chave 30)
+1 → 15        (Inserir chave 15)
+1 → 5         (Inserir chave 5)
+1 → 25        (Inserir chave 25)
+1 → 1         (Inserir chave 1)
+2 → 15        (Buscar — "encontrada")
+4             (Em-ordem: 1 5 10 15 20 25 30)
+5             (Árvore indentada, com cores)
+6             (Mínimo: 1 / Máximo: 30)
+7             (Altura: 4 / Número de nós: 7)
+8             (Verificar propriedades — válida)
+9 → demo.bin  (Salvar)
+3 → 5         (Remover chave 5)
+8             (Verificar de novo — ainda válida)
+10 → demo.bin (Carregar — chave 5 volta)
+4             (Em-ordem confirma os 7 nós de volta)
+0             (Sair)</pre>
+</div>
+<div class="warn">Se uma chave já existir sem querer ("já existe na árvore") ou errar algo, não entre em pânico: é só seguir, o menu nunca trava com entrada inesperada (<code>leInteiro</code> trata número inválido e EOF).</div>
+
+<h2 id="passo8">Passo 8 — gráficos do item 5 <span class="tag joint">compartilhado</span></h2>
+<p>Não é terminal — é a janela de imagens já aberta (ver "Janelas"). A dupla fala altura/tempo/rotações (gráficos 1-3, gerados por <code>experimentos/experimentos.c</code>, já rodado antes). Eu entro nos dois últimos pontos:</p>
+<div class="step">
+  <div class="stephead"><b>Gráfico 4 — Verificação das 5 propriedades</b><span class="timebadge">~20s</span></div>
+  <div class="filebadge">arquivo: docs/graficos/4_verificacao.png</div>
+  <div class="label">O que falar</div>
+  <p>"666 de 666 chamadas a <code>verificaPropriedades()</code> confirmaram árvore válida — testado depois de inserir tudo, remover metade, e remover o resto, em 6 instâncias (N = 10³, 10⁴, 10⁵, crescente e decrescente) com repetições. É a mesma função que acabei de mostrar na demo, na opção 8."</p>
+</div>
+<div class="step">
+  <div class="stephead"><b>Persistência (10.000 nós)</b><span class="timebadge">~20s</span></div>
+  <div class="filebadge">sem gráfico dedicado — resultado numérico do experimento, src/persistencia.c</div>
+  <div class="label">O que falar</div>
+  <p>"Uma árvore com 10 mil nós, salva e recarregada, resulta numa árvore idêntica em forma, chaves, cores, altura e número de nós — e continua satisfazendo as 5 propriedades. É a mesma lógica de <code>salvarNo</code>/<code>carregarNo</code> que mostrei na demo, só que em escala."</p>
+</div>
+
+<h2 id="testes-opcional">Extra — só se a banca perguntar sobre testes <span class="tag mine">preparo de reforço</span></h2>
+<p>Não faz parte do roteiro principal. Só rode se alguém pedir prova de corretude além da demo. Usa um terminal separado, sem interromper o <code>./arvore</code> aberto.</p>
+<div class="step">
+  <div class="stephead"><b>Testes com assert</b><span class="timebadge">~10s</span></div>
+  <div class="filebadge">testes/testeOperacoes.c + src/rb.c, operacoes.c, verifica.c, persistencia.c</div>
+  <pre>gcc -Wall -Wextra -std=c11 testes/testeOperacoes.c src/rb.c src/operacoes.c src/verifica.c src/persistencia.c -o testeOperacoes
+./testeOperacoes</pre>
+</div>
+<div class="step">
+  <div class="stephead"><b>Teste de estresse</b><span class="timebadge">~10s</span></div>
+  <div class="filebadge">testes/testeArvore.c + src/rb.c, operacoes.c, verifica.c</div>
+  <pre>gcc -Wall -Wextra -std=c11 testes/testeArvore.c src/rb.c src/operacoes.c src/verifica.c -o testeArvore
+./testeArvore</pre>
+  <div class="label">O que falar</div>
+  <p>"1000 inserções e remoção cobrindo os 4 casos de remoção — passa integralmente."</p>
+</div>
+
+<h2 id="qa-nucleo">Perguntas prováveis — núcleo (rb.c) <span class="tag partner">preparo de reforço</span></h2>
+<div class="qa"><div class="q">Por que todo nó novo entra vermelho, e não preto?</div><div class="a">Inserir preto mudaria a altura negra do caminho na hora, violando a propriedade 5 sempre. Inserir vermelho só arrisca violar a propriedade 4 (vermelho-vermelho), que é mais barato de corrigir sem tocar na altura negra.</div></div>
+<div class="qa"><div class="q">Quais os 3 casos do fixup de inserção?</div><div class="a">Olha a cor do tio: (1) tio vermelho → recolore pai/tio/avô e sobe; (2) tio preto, nó em zigue-zague → uma rotação reduz ao caso 3; (3) tio preto, linha reta → rotação no avô + recolorização resolve de vez.</div></div>
+<div class="qa"><div class="q">Por que remover um nó preto é o caso difícil?</div><div class="a">Remove um nó preto do caminho e a altura negra daquele ramo diminui, violando a propriedade 5. Remover vermelho não afeta altura negra nem cria vermelho-vermelho — não precisa de correção.</div></div>
+<div class="qa"><div class="q">Quais os 4 casos do fixup de remoção?</div><div class="a">Olha a cor do irmão de quem ficou com o "déficit": (1) irmão vermelho → rotação reduz a um dos outros 3 casos; (2) irmão preto com os 2 filhos pretos → recolore o irmão e sobe o déficit; (3) irmão preto, filho próximo vermelho → rotação reduz ao caso 4; (4) irmão preto, filho distante vermelho → rotação + recolorizações resolve de vez.</div></div>
+<div class="qa"><div class="q">Por que a struct precisa do ponteiro <code>pai</code>?</div><div class="a">Os fixups precisam subir repetidamente (pai, avô, tio/irmão) de forma iterativa. Sem <code>pai</code> explícito, isso exigiria pilha auxiliar ou recursão só para rastrear o caminho — por isso o nó evolui de <code>{chave, esq, dir}</code> (ABB) para <code>{chave, cor, esq, dir, pai}</code>.</div></div>
+<div class="qa"><div class="q">Qual a garantia matemática da altura O(log n)?</div><div class="a">Como nunca há dois vermelhos seguidos (propriedade 4) e toda altura negra é igual (propriedade 5), o caminho mais longo nunca passa do dobro do mais curto: <code>h ≤ 2·log₂(N+1)</code> — mesmo com entrada ordenada, que degenerava a ABB simples.</div></div>
+<div class="qa"><div class="q">Por que Rubro-Negra e não AVL?</div><div class="a">AVL exige rebalanceamento mais estrito (verificação de fator de balanceamento em cada nó do caminho, a cada operação). A Rubro-Negra tolera um ramo até o dobro do outro, em troca de correções mais baratas — recolorização O(1), no máximo poucas rotações por operação.</div></div>
+
+<h2 id="qa-minha">Perguntas prováveis — minha parte <span class="tag mine">minha responsabilidade</span></h2>
+<div class="qa"><div class="q">Como funciona a verificação das 5 propriedades no código?</div><div class="a">Propriedades 1 e 3 são estruturais — o enum <code>Cor</code> só tem 2 valores e <code>ehVermelho(NULL)</code> trata toda folha nula como preta. Só restam 2 (<code>raizEhPreta</code>), 4 (<code>semVermelhoComFilhoVermelho</code>, recursiva) e 5 (<code>alturaNegra</code>, recursiva, retorna -1 se os dois lados divergirem). Além disso faço 2 checagens extras: ordem de BST e ponteiros <code>pai</code> consistentes — essa última é o teste que prova, de fora, que as rotações do núcleo mantiveram o <code>pai</code> coerente.</div></div>
+<div class="qa"><div class="q">Como a persistência lida com o ponteiro <code>pai</code>, já que ele não é salvo?</div><div class="a"><code>salvarNo</code> grava só <code>chave</code> e <code>cor</code> em pré-ordem (e -1 para nó vazio). <code>carregarNo</code> recebe o pai como parâmetro da própria chamada recursiva e atribui <code>no->pai = pai</code> antes de recursar nos filhos — reconstrói toda a cadeia de ponteiros <code>pai</code> na leitura, sem precisar persisti-la.</div></div>
+<div class="qa"><div class="q">O que acontece se o arquivo estiver corrompido/truncado ao carregar?</div><div class="a"><code>carregarNo</code> marca um flag de erro e para sem travar; <code>carregarArvore</code> libera qualquer nó já alocado (sem vazamento) e devolve falha — o menu mantém a árvore atual em memória intacta, nunca apaga pra depois descobrir que falhou.</div></div>
+<div class="qa"><div class="q">Por que a chave -1 é bloqueada na inserção?</div><div class="a">Porque -1 é o marcador reservado de "nó vazio" no formato de persistência — se alguém inserisse a chave -1, o arquivo salvo ficaria ambíguo entre "chave -1 real" e "fim de subárvore". O menu bloqueia isso antes de chamar <code>insere</code>.</div></div>
+<div class="qa"><div class="q">Como a busca e as métricas (altura, mínimo, máximo) funcionam numa árvore rubro-negra, se foram pensadas pra ABB?</div><div class="a">Não mudam nada: rotações preservam a invariante de busca (esq &lt; nó &lt; dir), então busca iterativa O(h), descida só pela esquerda/direita para mínimo/máximo, e altura recursiva continuam corretas sem nenhuma adaptação — o ganho da Rubro-Negra é só limitar h.</div></div>
+<div class="qa"><div class="q">O menu trava com entrada inválida?</div><div class="a">Não — <code>leInteiro</code> distingue entrada inválida (letra, descarta a linha com <code>limpaBuffer</code> e retorna 0) de fim de entrada/EOF (retorna -1), evitando loop infinito mesmo se o terminal fechar inesperadamente.</div></div>
+
+<h2 id="qa-geral">Perguntas prováveis — projeto geral <span class="tag joint">conjunto</span></h2>
+<div class="qa"><div class="q">Por que ABB simples degenera e Rubro-Negra não, na prática?</div><div class="a">Com N = 10⁵ em ordem crescente/decrescente, a ABB vira lista ligada (altura = N) porque cada chave só tem para onde ir de um lado. A Rubro-Negra cresce em O(log n) no mesmo cenário — é o próprio ponto do experimento 1, não erro de medição.</div></div>
+<div class="qa"><div class="q">Quantas rotações em média por inserção?</div><div class="a">Fica perto de 1, bem abaixo do pior caso teórico (2) — a maior parte das correções se resolve só recolorindo (caso 1 do fixup), que é O(1) e não mexe em ponteiro.</div></div>
+<div class="qa"><div class="q">Como vocês testaram corretude além da verificação das 5 propriedades?</div><div class="a"><code>testeOperacoes.c</code> usa <code>assert</code> nas operações, verificação e persistência; <code>testeArvore.c</code> faz um teste de estresse com 1000 inserções e remoção cobrindo os 4 casos de remoção — os dois passam integralmente.</div></div>
+
+<h2 id="checklist">Checklist final antes de entrar na sala <span class="tag mine">minha responsabilidade</span></h2>
+<ul class="checklist">
+  <li>Recompilar <code>arvore</code> pouco antes da apresentação (Passo 0).</li>
+  <li>Decorar a sequência de teclas da demo (caixa cinza no fim do Passo 7) — ou deixar este roteiro aberto numa segunda tela.</li>
+  <li>Abrir os 4 gráficos de <code>docs/graficos/</code> antes de começar, na ordem 1→4, para não perder tempo achando o arquivo na hora (Passo 8).</li>
+  <li>Confirmar com a dupla quem abre a apresentação (item 1) e quem fecha (perguntas).</li>
+  <li>Levar este roteiro e o de alinhamento como apoio pessoal — nenhum dos dois vai para a tela da banca.</li>
+</ul>
+
+<footer>Roteiro pessoal de apoio à apresentação — não faz parte da entrega do trabalho nem é exibido à banca.</footer>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Alinhamento: Teoria x Minha Parte (operacoes.c / verifica.c / persistencia.c / menu.c)</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a23; --text:#e6e8ef; --muted:#9aa3b8;
+    --accent:#6ea8fe; --good:#4fd1a5; --warn:#ff6b6b; --line:#2a2f3d; --code:#11131a;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI",system-ui,Arial,sans-serif; line-height:1.6;}
+  main{max-width:900px; margin:0 auto; padding:40px 32px 100px;}
+  h1{font-size:28px; margin-bottom:4px;}
+  .subtitle{color:var(--muted); margin-bottom:18px; font-size:14.5px;}
+  .backlink{display:inline-block; margin-bottom:28px; font-size:13px; color:var(--accent); text-decoration:none; border:1px solid var(--accent); padding:4px 10px; border-radius:20px;}
+  .backlink:hover{background:#17233a;}
+  h2{font-size:21px; margin-top:48px; padding-top:10px; border-top:1px solid var(--line);}
+  h2 .who{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:#fff; background:var(--accent); padding:2px 9px; border-radius:20px; margin-left:10px; vertical-align:middle;}
+  h3{font-size:16px; color:#fff; margin-top:26px;}
+  p{color:#d6d9e3;}
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:13.8px;}
+  th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{color:var(--muted); font-weight:600; text-transform:uppercase; font-size:11px;}
+  code{background:var(--code); padding:2px 6px; border-radius:4px; font-size:12.8px; color:#cfe3ff;}
+  pre{background:var(--code); border:1px solid var(--line); border-radius:8px; padding:14px 16px; overflow-x:auto; font-size:12.8px; line-height:1.55;}
+  .map{background:var(--panel); border-left:3px solid var(--accent); padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+  .map b{color:var(--accent);}
+  .note{background:#16241e; border-left:3px solid var(--good); padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:13.8px;}
+  .boundary{background:#1a1f2e; border:1px dashed #3a4258; padding:14px 18px; border-radius:8px; margin:16px 0; font-size:13.8px;}
+  .boundary b{color:var(--muted);}
+  ul{color:#d6d9e3; padding-left:22px;}
+  li{margin-bottom:5px;}
+  .mine{border-left:3px solid var(--good);}
+  .partner{border-left:3px solid var(--muted); opacity:.85;}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px;}
+</style>
+</head>
+<body>
+<main>
+
+<a class="backlink" href="estudo_rubro_negra.html">← documento de teoria (ABB + Rubro-Negra)</a>
+
+<h1>Alinhamento: minha parte do código ↔ teoria</h1>
+<p class="subtitle">Rascunho de raciocínio, não é material de apresentação. Escopo: <b>Pessoa 2 — "Casca" (suporte e interface)</b>, conforme a Opção A da divisão de tarefas: <code>operacoes.c</code>, <code>verifica.c</code>, <code>persistencia.c</code> e <code>menu.c</code>. O núcleo algorítmico (<code>rb.c</code> — rotações, <code>insereFixup</code>, <code>removerFixup</code>) é da Pessoa 1; aqui ele aparece só como a <b>interface</b> que eu consumo, não como algo que eu expliquei nos detalhes internos.</p>
+
+<div class="boundary">
+<b>Minha fronteira na Opção A:</b> eu não escrevo nenhuma rotação nem nenhum fixup. Minha camada <i>chama</i> <code>insere()</code> e <code>remover()</code> (ambas em <code>rb.c</code>, da Pessoa 1) e <i>observa</i> o resultado — busca na árvore, confere as 5 propriedades, serializa/desserializa, e organiza tudo isso num menu. Por isso o documento de teoria (que não muda) continua sendo a referência completa de inserção/remoção; aqui eu só preciso do "contrato" dessas funções, não da implementação.
+</div>
+
+<h2>0. O contrato que eu dependo do núcleo (<code>rb.c</code>) <span class="who">Pessoa 1</span></h2>
+<p>O que minha parte precisa saber sobre <code>rb.c</code> para funcionar corretamente — sem entrar nos 3 casos de inserção nem nos 4 casos de remoção (isso está no documento de teoria):</p>
+<table>
+<tr><th>Função</th><th>O que eu preciso saber dela</th></tr>
+<tr><td><code>insere(raiz, valor)</code></td><td>Retorna 0 se a chave já existe (não insere duplicata), 1 em sucesso. Já devolve a árvore balanceada e com a propriedade 2 restaurada — eu nunca preciso corrigir nada depois de chamar.</td></tr>
+<tr><td><code>remover(raiz, no)</code></td><td>Recebe o <b>ponteiro do nó já encontrado</b> (não a chave) — por isso <code>removeChave</code>, na minha camada, primeiro busca o nó e só then delega. Já devolve a árvore corrigida.</td></tr>
+<tr><td>Campo <code>pai</code> em <code>NoFLA</code></td><td>Mantido coerente pelo núcleo a cada rotação/transplante. Minha verificação (<code>ponteirosPaiConsistentes</code>, item 2 abaixo) é o teste que prova isso — é o único lugar onde "toco" nessa garantia sem reimplementá-la.</td></tr>
+<tr><td><code>liberaArvore(raiz)</code></td><td>Pós-ordem, usada por mim no <code>opcaoCarregar</code> (menu) antes de trocar a árvore atual pela recém-carregada, e no <code>case 0</code> do menu ao sair.</td></tr>
+</table>
+
+<h2>1. Busca, percursos e métricas <span class="who">operacoes.c</span></h2>
+<div class="map"><b>Teoria:</b> busca custa O(h); em-ordem produz saída crescente (prova viva da invariante da BST); altura conta por convenção árvore vazia = 0.</div>
+<table>
+<tr><th>Função</th><th>Ligação com a teoria</th></tr>
+<tr><td><code>buscaChave</code></td><td>Busca <b>iterativa</b> — desce comparando chave, sem recursão. É a mesma lógica de custo O(h) do Passo 2 (ABB em C), e funciona sem alteração na Rubro-Negra porque a invariante de busca (esq &lt; nó &lt; dir) é preservada por toda rotação.</td></tr>
+<tr><td><code>emOrdem</code></td><td>Implementa literalmente o percurso em-ordem (Esq → Raiz → Dir) da teoria — é a verificação "visual" mais simples de que a árvore está ordenada.</td></tr>
+<tr><td><code>minimo</code> / <code>maximo</code></td><td>Desce só pela esquerda/direita até acabar — O(h), igual à ABB pura.</td></tr>
+<tr><td><code>altura</code></td><td>Recursiva, com a convenção explícita do comentário: árvore vazia = 0, raiz sozinha = 1. É o número que prova, na prática, a garantia <code>h ≤ 2·log₂(N+1)</code> do documento de teoria quando comparado ao <code>N</code> inserido.</td></tr>
+<tr><td><code>contaNos</code></td><td>Recursiva simples — usada no menu (opção 7) ao lado de <code>altura</code> para dar contexto (ex.: "N nós, altura H" deixa visível o quão próximo H está de <code>log₂(N)</code>).</td></tr>
+<tr><td><code>removeChave</code></td><td><b>Minha</b> parte da remoção: busca a chave com <code>buscaChave</code> e, se existir, delega o trabalho pesado para <code>remover</code> (núcleo, Pessoa 1). O comentário do próprio código já marca essa fronteira: <i>"delega a remoção para o motor da árvore"</i>.</td></tr>
+</table>
+
+<h2>2. Verificação das 5 propriedades <span class="who">verifica.c</span></h2>
+<div class="map"><b>Teoria:</b> as 5 propriedades da Rubro-Negra; propriedades 1 e 3 são estruturais (enum de 2 cores, NULL tratado como preto), só 2, 4 e 5 exigem checagem em runtime.</div>
+<table>
+<tr><th>Propriedade</th><th>Função</th><th>Como verifica</th></tr>
+<tr><td>2 — raiz preta</td><td><code>raizEhPreta</code></td><td><code>raiz == NULL || raiz->cor == PRETO</code></td></tr>
+<tr><td>4 — sem vermelho-vermelho</td><td><code>semVermelhoComFilhoVermelho</code></td><td>recursiva: se o nó é vermelho, nenhum filho pode ser vermelho</td></tr>
+<tr><td>5 — altura negra igual</td><td><code>alturaNegra</code></td><td>recursiva, retorna -1 se os dois lados divergirem; o retorno normal é a própria altura negra do nó</td></tr>
+</table>
+<p>Além das 5, <code>verificaPropriedades</code> faz 2 checagens extras que escrevi para proteger a estrutura como um todo, não previstas só pela teoria da cor:</p>
+<ul>
+  <li><code>respeitaOrdemBST</code> — confirma que a invariante original da ABB (Passo 1) continua valendo mesmo depois de rotações.</li>
+  <li><code>ponteirosPaiConsistentes</code> — confirma que <code>no->esq->pai == no</code> e <code>no->dir->pai == no</code> em toda a árvore. É o teste que valida, de fora, que o núcleo (Pessoa 1) manteve o ponteiro <code>pai</code> coerente a cada rotação/transplante — sem eu precisar olhar o código das rotações para confiar nisso.</li>
+</ul>
+<div class="note">Esta função é chamada no menu (opção 8) e também automaticamente depois de carregar um arquivo (<code>opcaoCarregar</code> chama <code>opcaoVerificar</code> ao final) — é a minha forma de garantir que persistência e núcleo continuam de acordo depois de um ciclo salvar/carregar.</div>
+
+<h2>3. Persistência binária <span class="who">persistencia.c</span></h2>
+<div class="map"><b>Teoria:</b> pré-ordem (Raiz → Esq → Dir) serve para serialização/clonagem da topologia.</div>
+<p><code>salvarNo</code> grava exatamente nessa ordem — primeiro <code>chave</code> e <code>cor</code> do nó atual, depois recursão em <code>esq</code>, depois em <code>dir</code>; um nó <code>NULL</code> grava só o marcador <code>-1</code> (por isso o menu bloqueia a chave <code>-1</code> na inserção — <code>opcaoInserir</code> checa isso antes de chamar <code>insere</code>).</p>
+<p><code>carregarNo</code> faz o caminho inverso e resolve o ponteiro <code>pai</code> na hora: recebe o pai como parâmetro e atribui <code>no->pai = pai</code> antes de recursar nos filhos — recalculando toda a cadeia que o arquivo binário não guarda (só <code>chave</code> e <code>cor</code> são persistidos, nunca <code>pai</code>). Em caso de arquivo truncado, marca <code>erro</code> e devolve sem travar; <code>carregarArvore</code> libera qualquer nó alocado pela metade antes de devolver falha — sem vazamento de memória mesmo em erro.</p>
+
+<h2>4. Menu interativo <span class="who">menu.c — minha parte de integração</span></h2>
+<p>É o único lugar onde minha camada chama diretamente as funções da Pessoa 1 (<code>insere</code>, <code>remover</code> via <code>removeChave</code>, <code>liberaArvore</code>, <code>imprimeArvore</code>) ao lado das minhas (<code>buscaChave</code>, <code>emOrdem</code>, <code>minimo</code>/<code>maximo</code>, <code>altura</code>/<code>contaNos</code>, <code>verificaPropriedades</code>, <code>salvarArvore</code>/<code>carregarArvore</code>) — por isso é a peça que prova, na prática, que as duas frentes (núcleo + suporte) encaixam.</p>
+<ul>
+  <li><code>leInteiro</code> distingue 3 situações: entrada válida (1), entrada inválida tipo letra (0, com <code>limpaBuffer</code> descartando o resto da linha) e fim de entrada / EOF (-1) — evita loop infinito se o usuário fechar o terminal com Ctrl+D/Ctrl+Z.</li>
+  <li><code>opcaoCarregar</code> só substitui a árvore atual <b>depois</b> de confirmar que o arquivo carregou sem erro — um nome de arquivo errado nunca apaga a árvore que já estava em memória (comentário explícito no código).</li>
+  <li><code>executaOpcao</code> é só o <i>switch</i> de despacho — cada opção do menu listado no README corresponde a uma função já descrita acima; a opção 0 chama <code>liberaArvore</code> (núcleo) antes de encerrar.</li>
+</ul>
+
+<h2>Resumo da minha fronteira</h2>
+<pre>Teoria                            →  Minha implementação                    →  Depende de (núcleo, Pessoa 1)
+───────────────────────────────────────────────────────────────────────────────────────────
+Busca O(h) / percursos / métricas →  operacoes.c (busca, emOrdem,           →  nada do núcleo (só lê a struct)
+                                      minimo, maximo, altura, contaNos)
+Remoção por chave                 →  removeChave (busca + delega)           →  remover() (rb.c)
+5 propriedades de cor             →  verifica.c (prop. 2, 4, 5 + checagens   →  confia no pai mantido pelas
+                                      extra de ordem e ponteiro pai)             rotações/transplante (rb.c)
+Pré-ordem p/ serialização         →  persistencia.c (salvarNo / carregarNo) →  liberaArvore() em erro (rb.c)
+Integração ponta a ponta          →  menu.c                                 →  insere(), remover(), liberaArvore(),
+                                                                                 imprimeArvore() (rb.c)
+</pre>
+
+<footer>Rascunho de alinhamento — usar só para organizar a fala da minha parte (frente 2, Opção A); o núcleo (rb.c) fica a cargo da dupla na apresentação.</footer>
+
+</main>
+</body>
+</html>
