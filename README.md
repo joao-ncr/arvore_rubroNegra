@@ -101,6 +101,21 @@ para onde ir; a rubro-negra cresce em O(log n).
 Com N = 10⁵ a rubro-negra insere cerca de 1300× mais rápido que a ABB
 degenerada.
 
+**Tempo médio de busca (ordem crescente):**
+
+![Tempo de busca: Rubro-Negra vs. ABB](docs/graficos/2_tempo_busca.png)
+
+Com N = 10⁵ a rubro-negra busca cerca de 790× mais rápido que a ABB
+degenerada.
+
+**Tempo médio de remoção (ordem crescente):**
+
+![Tempo de remoção: Rubro-Negra vs. ABB](docs/graficos/2_tempo_remocao.png)
+
+Com N = 10⁵ a rubro-negra remove cerca de 300× mais rápido que a ABB
+degenerada. A remoção na ABB custa menos que a busca porque, à medida que as
+chaves saem, a lista degenerada fica mais curta.
+
 **Rotações por inserção (rubro-negra):**
 
 ![Rotações por inserção](docs/graficos/3_rotacoes.png)
