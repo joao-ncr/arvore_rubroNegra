@@ -24,6 +24,10 @@ NoFLA* arvoreBase() {
     for (int i = 0; i < 8; i++) {
         insere(&raiz, valores[i]);
     }
+
+    printf("Arvore base para testes:\n");
+    imprimeArvore(raiz);
+
     return raiz;
 
 }
@@ -33,6 +37,8 @@ int main() {
 
 // Inserir 1 até 1000 em ordem crescente
     raiz = criaArv();
+
+
     for (int i = 1; i <= 1000; i++) {
         insere(&raiz, i);
         confere(raiz);
