@@ -1,6 +1,8 @@
 
 # Arquivo output de teste 
 testes/testando
+testes/teste
+testes/mainTest,c
 
 
 # Build artifacts (C/C++)
@@ -22,7 +24,8 @@ obj/
 *.dat
 
 # Resultados de experimentos (gerados por script, nao sao codigo-fonte)
-experimentos/resultados/
+experimentos/resultados/*
+!experimentos/resultados/.gitkeep
 *.csv
 *.log
 
