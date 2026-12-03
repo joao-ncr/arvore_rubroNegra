@@ -1,116 +1,32 @@
-# Árvore Rubro-Negra (Red-Black Tree) em C/C++
+# Árvore Rubro-Negra (Red-Black Tree) em C
 
 Trabalho final da disciplina **Algoritmos e Programação I (STCO01)** — Bacharelado em Sistemas da Informação, 2º período/2026 (Prof. Sávio S. Dias).
 
-Implementação de uma árvore rubro-negra completa, em dupla, com menu interativo e persistência em arquivo binário.
-
-- **Entrega do código-fonte:** até 02/12 (via Moodle)
-- **Apresentação:** 03–04/12 (10–15 min + 5 min de perguntas)
-- **Peso:** até 40% da N2
-
-## O que o trabalho exige
-
-- Inserção, busca e remoção com rebalanceamento (rotações + recolorização).
-- Percurso em-ordem, mínimo/máximo, altura, contagem de nós.
-- Verificação das 5 propriedades da árvore rubro-negra.
-- Menu interativo padronizado (texto exato definido no enunciado).
-- Persistência em arquivo binário (salvar/carregar, formato pré-ordem).
-- Comparação experimental com uma ABB simples (altura, tempo, nº de rotações).
-- Código em C ou C++ puro, modularizado em `.h`/`.c` (ou `.cpp`), sem bibliotecas externas de estrutura de dados.
-
-O enunciado completo é o PDF do trabalho final distribuído no Moodle (não versionado aqui, pois o repositório é público).
-
-## Dinâmica de trabalho em dupla
-
-O projeto usa três branches: uma `main` protegida e uma branch de desenvolvimento para cada integrante. Cada pessoa trabalha isolada na sua branch e os merges para `main` acontecem em pontos de integração combinados (não a cada commit).
-
-```
-main                 (branch protegida/estável — só recebe merge, nunca commit direto)
- ├── dev-integrante1  (branch de trabalho da/do integrante 1)
- └── dev-integrante2  (branch de trabalho da/do integrante 2)
-```
-
-### Sugestão de divisão de trabalho
-
-Para minimizar conflitos de merge, cada integrante deve ser "dono" de um conjunto de arquivos/módulos ao longo do desenvolvimento (ex.: uma pessoa fica com inserção/remoção/rotações, a outra com persistência/menu/experimentos). Combinem isso antes de começar a codar — ver a seção "Estrutura do repositório" abaixo.
-
-### Passo a passo
-
-1. **Clonar o repositório e criar a própria branch a partir da `main`:**
-
-   ```bash
-   git clone <url-do-repositorio>
-   cd Arvore_rubro_negra
-   git checkout -b dev-seunome
-   git push -u origin dev-seunome
-   ```
-
-2. **Trabalhar normalmente na sua branch**, com commits pequenos e descritivos:
-
-   ```bash
-   git add src/rbtree.c
-   git commit -m "Implementa correcao de insercao (casos 1-3)"
-   git push
-   ```
-
-3. **Manter a branch atualizada com a `main`** sempre que a outra pessoa integrar algo novo (evita conflitos grandes no fim):
-
-   ```bash
-   git checkout main
-   git pull
-   git checkout dev-seunome
-   git merge main
-   ```
-
-4. **Ao concluir uma parte funcional** (ex.: inserção + remoção testadas, ou persistência funcionando), abrir um Pull Request de `dev-seunome` para `main`, ou fazer o merge localmente se estiverem trabalhando sem repositório remoto compartilhado:
-
-   ```bash
-   git checkout main
-   git merge dev-seunome
-   ```
-
-5. **Resolver conflitos localmente**, de preferência conversando antes com quem fez as outras alterações — especialmente em arquivos compartilhados como `menu.c` ou `main.c`.
-
-6. **Antes da apresentação (03–04/12)**, garantir que todo o trabalho das duas branches já esteja mergeado em `main` e que `main` seja a versão final, testada e funcional que será demonstrada ao vivo.
-
-### Boas práticas combinadas
-
-- Commits pequenos e frequentes, com mensagens claras do que foi feito.
-- Não commitar direto em `main` — sempre via branch própria + merge/PR.
-- Rodar os testes (`testes/`) antes de cada merge para `main`.
-- Avisar a outra pessoa antes de alterar um arquivo que não é "seu" (ex.: `struct NoFLA` em `no.h`), já que mudanças de estrutura de dados afetam o código de ambos.
-- Sincronizar com a `main` com frequência para evitar um merge final gigante e cheio de conflitos.
+Implementação completa de uma árvore rubro-negra em C, em dupla, com menu interativo, persistência em arquivo binário e comparação experimental com uma ABB simples sem balanceamento.
 
 ## Estrutura do repositório
 
 ```
 .
 ├── README.md
-├── .gitignore
-├── src/                          # código-fonte do programa
-│   ├── no.h                      # struct NoFLA e enum Cor (compartilhado)
-│   ├── rb.h / rb.c               # núcleo: rotações, inserção, remoção, impressão
-│   ├── operacoes.h / .c          # busca, em-ordem, mínimo/máximo, altura, contagem, remoção por chave
-│   ├── verifica.h / .c           # verificação das 5 propriedades
-│   ├── persistencia.h / .c       # salvar/carregar em arquivo binário (pré-ordem)
-│   ├── menu.h / .c               # menu interativo padronizado
-│   ├── main.c                    # ponto de entrada do programa
-│   └── abb.h / abb.c             # ABB simples, usada só nos experimentos
+├── src/                 # código-fonte do programa
+│   ├── no.h             # struct NoFLA e enum Cor
+│   ├── rb.h / rb.c      # núcleo: rotações, inserção, remoção, impressão, contador de rotações
+│   ├── operacoes.h/.c   # busca, em-ordem, mínimo/máximo, altura, contagem, remoção por chave
+│   ├── verifica.h/.c    # verificação das 5 propriedades
+│   ├── persistencia.h/.c# salvar/carregar em arquivo binário (pré-ordem)
+│   ├── menu.h/.c        # menu interativo padronizado
+│   ├── main.c           # ponto de entrada do programa
+│   └── abb.h/abb.c      # ABB simples, usada só como referência nos experimentos
 ├── testes/
-│   ├── mainTest.c                # teste rápido do núcleo (inserção + impressão)
-│   ├── testeArvore.c             # testes de estresse do núcleo (1000 inserções, remoção dos 4 casos)
-│   └── testeOperacoes.c          # testes com assert das operações, verificação e persistência
+│   ├── mainTest.c       # teste rápido do núcleo
+│   ├── testeArvore.c    # testes de estresse (1000 inserções, remoção dos 4 casos)
+│   └── testeOperacoes.c # testes com assert das operações, verificação e persistência
 ├── experimentos/
-│   ├── experimentos.c            # RN vs. ABB: altura, tempo, rotações, verificação e persistência
-│   └── resultados/               # saída gerada (experimentos.csv), fora do Git
+│   └── experimentos.c   # RN vs. ABB: altura, tempo, rotações, verificação, persistência
 └── docs/
-    ├── resultados_experimentos.md  # tabelas e leitura dos resultados
-    └── roteiro_demo.md             # roteiro da demonstração ao vivo e falas da apresentação
+    └── graficos/        # gráficos dos resultados experimentais (ver abaixo)
 ```
-
-Regra de organização: código em `src/`, testes em `testes/`, programas de
-experimento em `experimentos/` e todo texto de apoio (resultados, roteiro,
-material da apresentação) em `docs/`.
 
 ## Como compilar
 
@@ -130,28 +46,77 @@ gcc -Wall -Wextra -std=c11 testes/testeArvore.c src/rb.c src/operacoes.c src/ver
 ./testeArvore
 ```
 
-Experimentos comparativos (rubro-negra vs. ABB simples), sempre a partir da raiz
-do repositório, porque o CSV é gravado em `experimentos/resultados/`:
+Experimentos comparativos (rubro-negra vs. ABB simples), a partir da raiz do repositório:
 
 ```bash
 gcc -Wall -Wextra -std=c11 experimentos/experimentos.c src/rb.c src/operacoes.c src/persistencia.c src/verifica.c src/abb.c -o experimentos/experimentos
 ./experimentos/experimentos
 ```
 
-Leva cerca de um minuto: com N=10^5 em ordem crescente ou decrescente, a ABB sem
-balanceamento degenera numa lista ligada e cada operação fica O(n). É exatamente o
-resultado que o experimento deve mostrar.
+Leva cerca de um minuto: com N=10⁵ em ordem crescente ou decrescente, a ABB sem
+balanceamento degenera numa lista ligada e cada operação fica O(n) — é o próprio
+resultado que o experimento deve mostrar, não um erro de medição.
 
-As tabelas e a leitura dos resultados estão em `docs/resultados_experimentos.md`.
+## Menu interativo
 
-## Status
+```
+===== ARVORE RUBRO-NEGRA =====
+1. Inserir chave
+2. Buscar chave
+3. Remover chave
+4. Exibir em-ordem
+5. Exibir arvore (indentada)
+6. Minimo e Maximo
+7. Altura e numero de nos
+8. Verificar propriedades
+9. Salvar em arquivo binario
+10. Carregar de arquivo binario
+0. Sair
+==============================
+```
 
-As duas frentes estão concluídas e integradas em `main`:
+A árvore é serializada em pré-ordem: cada nó grava `chave` e `cor`; cada nó
+vazio grava só `chave = -1` como marcador. Ao carregar, os ponteiros `pai` são
+recalculados.
 
-- **Frente 1** (núcleo `rb.h`/`rb.c`): inserção, remoção, rotações com nomes em
-  português (`insere`, `remover`, `insereFixup`, `removerFixup`, `transplante`)
-  e o contador de rotações (`zeraRotacoes`/`obtemRotacoes`, usado pelo
-  experimento 3).
-- **Frente 2** (operações, verificação, persistência, menu, ABB, experimentos):
-  todas as funções pedidas no enunciado, testadas e com dados reais coletados
-  (ver `docs/resultados_experimentos.md`).
+## Resultados experimentais
+
+Metodologia: N = 10³, 10⁴ e 10⁵ chaves inseridas em ordem crescente e
+decrescente (pior caso da ABB), tempos em µs medidos com `clock()` e divididos
+pelo número de operações, cada instância repetida (100×/10×/1× conforme N) para
+o tempo ficar acima da resolução do relógio. Busca e remoção usam a mesma ordem
+aleatória (semente fixa) nas duas árvores.
+
+**Altura (ordem crescente):**
+
+![Altura: Rubro-Negra vs. ABB](docs/graficos/1_altura.png)
+
+A ABB vira uma lista ligada (altura = N) porque cada chave nova só tem um lado
+para onde ir; a rubro-negra cresce em O(log n).
+
+**Tempo médio de inserção (ordem crescente):**
+
+![Tempo de inserção: Rubro-Negra vs. ABB](docs/graficos/2_tempo_insercao.png)
+
+Com N = 10⁵ a rubro-negra insere cerca de 1300× mais rápido que a ABB
+degenerada.
+
+**Rotações por inserção (rubro-negra):**
+
+![Rotações por inserção](docs/graficos/3_rotacoes.png)
+
+Fica estável perto de 1 rotação por inserção, bem abaixo do pior caso teórico
+(2): a maior parte das correções é resolvida só recolorindo.
+
+**Verificação das 5 propriedades:**
+
+![Verificação das propriedades](docs/graficos/4_verificacao.png)
+
+666/666 chamadas a `verificaPropriedades()` nos experimentos (depois de inserir
+tudo, remover metade e remover o resto, em cada uma das 6 instâncias e
+repetições) confirmaram a árvore válida. Os testes com `assert`
+(`testeOperacoes.c`, `testeArvore.c`) também passam integralmente.
+
+**Persistência:** uma árvore com 10.000 nós, salva e recarregada do arquivo
+binário, resulta numa árvore idêntica em forma, chaves, cores, altura e número
+de nós, e continua satisfazendo as 5 propriedades.
