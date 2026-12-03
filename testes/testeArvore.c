@@ -25,5 +25,44 @@ NoFLA* arvoreBase() {
         insert(&raiz, valores[i]);
     }
     return raiz;
+
 }
 
+int main() {
+    NoFLA* raiz;
+
+// Inserir 1 até 1000 em ordem crescente
+    raiz = criaArv();
+    for (int i = 1; i <= 1000; i++) {
+        insert(&raiz, i);
+        confere(raiz);
+    }
+    assert(contaNos(raiz) == 1000);
+    liberaArvore(raiz);
+    printf("OK: insercao crescente\n");
+
+    // Inserir 1000 até 1 em ordem decrescente
+    raiz = criaArv();
+    for (int i = 1000; i >= 1; i--) {
+        insert(&raiz, i);
+        confere(raiz);
+    }
+    assert(contaNos(raiz) == 1000);
+    liberaArvore(raiz);
+    printf("OK: insercao decrescente\n");
+
+// Verificando propridades com a arvore base
+
+//Chave repetida
+    raiz = arvoreBase();
+    assert(insert(&raiz, 15) == 0);
+    assert(contaNos(raiz) == 8);
+    liberaArvore(raiz);
+    printf("OK: chave repetida\n");
+
+// Remover uma folha (15)
+    raiz = arvoreBase();
+    assert(removeChave(&raiz, 15) == 1);
+    confere(raiz);
+    liberaArvore(raiz);
+    printf("OK: remocao de folha\n")
