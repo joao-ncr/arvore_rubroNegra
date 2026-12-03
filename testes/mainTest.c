@@ -11,7 +11,7 @@ int main() {
     clock_t ini = clock(); // verificando time de inserção
 
     for (int i = 0; i < n; i++) {
-        insert(&raiz, valores[i]);
+        insere(&raiz, valores[i]);
     }   
 
     clock_t fim = clock();

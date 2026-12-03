@@ -67,7 +67,7 @@ void rotacao_direita(NoFLA** raiz, NoFLA* y) {
     y->pai = x;
 }
 
-void insertFixup(NoFLA** raiz, NoFLA* z) {
+void insereFixup(NoFLA** raiz, NoFLA* z) {
    NoFLA*y;
    while (z->pai != NULL && z->pai->cor == VERMELHO) {
        if (z->pai == z->pai->pai->esq) {
@@ -107,7 +107,7 @@ void insertFixup(NoFLA** raiz, NoFLA* z) {
     (*raiz)->cor = PRETO;
 }
 
-int insert(NoFLA** raiz, int valor) {
+int insere(NoFLA** raiz, int valor) {
 
     NoFLA* z = (NoFLA*)malloc(sizeof(NoFLA));
 
@@ -141,7 +141,7 @@ int insert(NoFLA** raiz, int valor) {
     z->esq = NULL;
     z->dir = NULL;
     z->cor = VERMELHO;
-    insertFixup(raiz, z);
+    insereFixup(raiz, z);
     return 1; // Sucesso na inserção
 }
 
@@ -178,7 +178,7 @@ void imprimeArvore(NoFLA* raiz) {
 }
 
 
-void rbTransplant(NoFLA** raiz, NoFLA* u, NoFLA* v) {
+void transplante(NoFLA** raiz, NoFLA* u, NoFLA* v) {
     if (u->pai == NULL) {
         *raiz = v;
     } else if (u == u->pai->esq) {
@@ -282,11 +282,11 @@ void remover(NoFLA** raiz, NoFLA* z) {
     if (z->esq == NULL) {
         x = z->dir;
         xPai = z->pai; // Atualiza o pai de x
-        rbTransplant(raiz, z, z->dir);
+        transplante(raiz, z, z->dir);
         } else if (z->dir == NULL) {
             x=z->esq;
             xPai = z->pai; // Atualiza o pai de x       
-            rbTransplant(raiz, z, z->esq);
+            transplante(raiz, z, z->esq);
         } else {
             y = arvoreMinima(z->dir);
             yOriginalCor = y->cor;
@@ -295,12 +295,12 @@ void remover(NoFLA** raiz, NoFLA* z) {
                 xPai = y; // Atualiza o pai de x
             } else {
                 xPai = y->pai; // Atualiza o pai de x
-                rbTransplant(raiz, y, y->dir);
+                transplante(raiz, y, y->dir);
                 y->dir = z->dir;
                 y->dir->pai = y;    
         }
 
-        rbTransplant(raiz, z, y);
+        transplante(raiz, z, y);
             y->esq = z->esq;
             y->esq->pai = y;
             y->cor = z->cor;

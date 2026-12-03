@@ -22,7 +22,7 @@ NoFLA* arvoreBase() {
     NoFLA* raiz = criaArv();
     int valores[] = {10, 20, 30, 15, 25, 5, 1, 8};
     for (int i = 0; i < 8; i++) {
-        insert(&raiz, valores[i]);
+        insere(&raiz, valores[i]);
     }
     return raiz;
 
@@ -34,7 +34,7 @@ int main() {
 // Inserir 1 até 1000 em ordem crescente
     raiz = criaArv();
     for (int i = 1; i <= 1000; i++) {
-        insert(&raiz, i);
+        insere(&raiz, i);
         confere(raiz);
     }
     assert(contaNos(raiz) == 1000);
@@ -44,7 +44,7 @@ int main() {
     // Inserir 1000 até 1 em ordem decrescente
     raiz = criaArv();
     for (int i = 1000; i >= 1; i--) {
-        insert(&raiz, i);
+        insere(&raiz, i);
         confere(raiz);
     }
     assert(contaNos(raiz) == 1000);
@@ -55,7 +55,7 @@ int main() {
 
 //Chave repetida
     raiz = arvoreBase();
-    assert(insert(&raiz, 15) == 0);
+    assert(insere(&raiz, 15) == 0);
     assert(contaNos(raiz) == 8);
     liberaArvore(raiz);
     printf("OK: chave repetida\n");
@@ -91,7 +91,7 @@ int main() {
 // Remover todas as chaves
     raiz = criaArv();
     for (int i = 1; i <= 1000; i++) {
-        insert(&raiz, i);
+        insere(&raiz, i);
     }
     for (int i = 1; i <= 1000; i++) {
         assert(removeChave(&raiz, i) == 1);
